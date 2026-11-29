@@ -28,6 +28,10 @@ import { getMessages } from "@/lib/i18n/messages";
 import { getRequestLocale } from "@/lib/request-locale";
 import { buildPageSocialMeta, seoDescription, seoTitle } from "@/lib/seo";
 import { absoluteUrl, localeAlternates } from "@/lib/site";
+import {
+  getApplicationsForSeries,
+  getApplicationsLeadForSeries,
+} from "@/lib/product-applications";
 
 interface SeriesPageProps {
   /** Next.js 15 起动态路由参数为 Promise，需 await 后使用。 */
@@ -131,6 +135,9 @@ export default async function SeriesPage({
   // 中文系列页的深度内容（仅 zh；其他语种为 undefined，渲染与之前一致）
   const deep = getSeriesDeepCopy(params.series, locale);
   const seriesImage = `/images/products/series/${series.id}/a.webp`;
+  // 典型应用：按系列继承客户设备清单里的选型要点场景。
+  const applications = getApplicationsForSeries(params.series, locale);
+  const applicationsLead = getApplicationsLeadForSeries(params.series, locale);
 
   return (
     <>
@@ -401,6 +408,31 @@ export default async function SeriesPage({
             )}
           </div>
         </section>
+
+        {applications.length > 0 && (
+          <section className="px-4 pb-12 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl">
+              <h2 className="text-lg font-semibold text-brand-primary">
+                {copy.applications}
+              </h2>
+              {applicationsLead ? (
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-foreground/70">
+                  {applicationsLead}
+                </p>
+              ) : null}
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {applications.map((app) => (
+                  <li
+                    key={app}
+                    className="rounded-full border border-brand-primary/20 bg-white px-4 py-1.5 text-sm text-brand-primary"
+                  >
+                    {app}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
+        )}
       </div>
     </>
   );

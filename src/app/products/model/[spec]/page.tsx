@@ -32,6 +32,10 @@ import { getMessages } from "@/lib/i18n/messages";
 import { getRequestLocale } from "@/lib/request-locale";
 import { absoluteUrl, localeAlternates } from "@/lib/site";
 import { seoTitle } from "@/lib/seo";
+import {
+  getApplicationsForSeries,
+  getApplicationsLeadForSeries,
+} from "@/lib/product-applications";
 
 interface SpecPageProps {
   /** Next.js 15 起动态路由参数为 Promise，需 await 后使用。 */
@@ -198,6 +202,9 @@ export default async function SpecPage({
       ? spec.features
       : getDefaultSpecFeatures(spec, locale);
   const faqs = locale === "zh" ? (spec.faqs ?? []) : [];
+  // 典型应用：数据来自 2026-11-28 客户设备清单的选型要点，按系列继承，不改 data/ 原始数据。
+  const applications = getApplicationsForSeries(spec.seriesId, locale);
+  const applicationsLead = getApplicationsLeadForSeries(spec.seriesId, locale);
   const breadcrumbs = buildProductBreadcrumbs(
     category.id,
     series.id,
@@ -411,27 +418,30 @@ export default async function SpecPage({
           </div>
         </section>
 
-        {locale === "zh" &&
-          spec.applications &&
-          spec.applications.length > 0 && (
-            <section className="border-t border-gray-200 bg-white px-4 py-10 sm:px-6 lg:px-8">
-              <div className="mx-auto max-w-7xl">
-                <h2 className="text-lg font-semibold text-brand-primary">
-                  {copy.applications}
-                </h2>
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {spec.applications.map((app) => (
-                    <span
-                      key={app}
-                      className="rounded-full bg-brand-primary/5 px-4 py-1.5 text-sm text-brand-primary"
-                    >
-                      {app}
-                    </span>
-                  ))}
-                </div>
+        {applications.length > 0 && (
+          <section className="border-t border-gray-200 bg-white px-4 py-10 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl">
+              <h2 className="text-lg font-semibold text-brand-primary">
+                {copy.applications}
+              </h2>
+              {applicationsLead ? (
+                <p className="mt-2 max-w-4xl text-sm leading-relaxed text-foreground/70">
+                  {applicationsLead}
+                </p>
+              ) : null}
+              <div className="mt-4 flex flex-wrap gap-2">
+                {applications.map((app) => (
+                  <span
+                    key={app}
+                    className="rounded-full bg-brand-primary/5 px-4 py-1.5 text-sm text-brand-primary"
+                  >
+                    {app}
+                  </span>
+                ))}
               </div>
-            </section>
-          )}
+            </div>
+          </section>
+        )}
 
         {faqs.length > 0 && (
           <section className="px-4 py-10 sm:px-6 lg:px-8">

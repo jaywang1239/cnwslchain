@@ -23,6 +23,10 @@ import { localizeHref, localeOg } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/messages";
 import { getRequestLocale } from "@/lib/request-locale";
 import { absoluteUrl, localeAlternates } from "@/lib/site";
+import {
+  getApplicationsForCategory,
+  getApplicationsLeadForCategory,
+} from "@/lib/product-applications";
 
 interface CategoryPageProps {
   /** Next.js 15 起动态路由参数为 Promise，需 await 后使用。 */
@@ -118,6 +122,9 @@ export default async function CategoryPage({
   // vi / es / it / ru 下返回 undefined，该区块整体不渲染（不留中文正文）。
   const deep = getCategoryDeepCopy(category.id, locale);
   const isZh = locale === "zh";
+  // 典型应用：用客户设备清单里的真实设备名替换原有的泛称标签。
+  const applications = getApplicationsForCategory(category.id, locale);
+  const applicationsLead = getApplicationsLeadForCategory(category.id, locale);
 
   return (
     <>
@@ -194,8 +201,13 @@ export default async function CategoryPage({
             <h2 className="text-lg font-semibold text-brand-primary">
               {copy.applications}
             </h2>
+            {applicationsLead ? (
+              <p className="mt-2 max-w-4xl text-sm leading-relaxed text-foreground/70">
+                {applicationsLead}
+              </p>
+            ) : null}
             <div className="mt-4 flex flex-wrap gap-2">
-              {category.applications.map((app) => (
+              {applications.map((app) => (
                 <span
                   key={app}
                   className="rounded-full border border-brand-primary/20 bg-white px-4 py-1.5 text-sm text-brand-primary"
