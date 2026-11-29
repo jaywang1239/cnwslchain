@@ -1583,3 +1583,111 @@ export function medianInnerWidth(
   const sorted = specs.map((s) => s.innerWidth).sort((a, b) => a - b);
   return sorted[Math.floor(sorted.length / 2)];
 }
+
+/* ------------------------------------------------------------------ *
+ * 场景短语：给 meta description / 结构化数据用
+ *
+ * 型号页的 title 必须留给型号词（有图纸的买家按型号搜，转化最高），
+ * 所以应用词进不了 title；但 description 还有大段空预算，把「适用于 A、B、C
+ * 等某类运动轴」写进去，搜索摘要就能带出设备场景，既提 CTR 也强化页面主题。
+ * ------------------------------------------------------------------ */
+
+const AXLE_NOUN: Record<ApplicationGroup, Record<Locale, string>> = {
+  micro: {
+    zh: "小型运动轴",
+    en: "small linear axes",
+    vi: "trục chuyển động nhỏ",
+    es: "ejes lineales pequeños",
+    it: "assi lineari compatti",
+    ru: "малых линейных осях",
+  },
+  medium: {
+    zh: "机床与加工中心进给轴",
+    en: "machine tool feed axes",
+    vi: "trục cấp liệu máy công cụ",
+    es: "ejes de avance de máquina herramienta",
+    it: "assi di avanzamento delle macchine utensili",
+    ru: "осях подачи металлообрабатывающих станков",
+  },
+  heavy: {
+    zh: "重载龙门与搬运轴",
+    en: "heavy gantry and transfer axes",
+    vi: "trục giàn và trục vận chuyển tải nặng",
+    es: "ejes de pórtico y traslado pesado",
+    it: "assi a portale e di trasferimento pesante",
+    ru: "тяжелых портальных и транспортных осях",
+  },
+  silent: {
+    zh: "高速往复运动轴",
+    en: "high-speed reciprocating axes",
+    vi: "trục tịnh tiến tốc độ cao",
+    es: "ejes alternativos de alta velocidad",
+    it: "assi alternativi ad alta velocità",
+    ru: "высокоскоростных возвратно-поступательных осях",
+  },
+  cleanroom: {
+    zh: "洁净室晶圆搬运与传输轴",
+    en: "cleanroom wafer handling axes",
+    vi: "trục xử lý wafer trong phòng sạch",
+    es: "ejes de manipulación de obleas en sala limpia",
+    it: "assi di movimentazione wafer in camera bianca",
+    ru: "осях перемещения пластин в чистых помещениях",
+  },
+  portable: {
+    zh: "移动工位与临时布线",
+    en: "mobile workstations and temporary wiring",
+    vi: "trạm làm việc di động và đi dây tạm thời",
+    es: "puestos móviles y cableado temporal",
+    it: "postazioni mobili e cablaggio temporaneo",
+    ru: "мобильных рабочих местах и временной разводке",
+  },
+};
+
+function joinList(items: readonly string[], locale: Locale): string {
+  if (items.length <= 1) return items.join("");
+  const joinZh = locale === "zh" || locale === "vi";
+  const head = items.slice(0, -1).join(joinZh ? "、" : ", ");
+  const andWord =
+    locale === "zh" || locale === "vi"
+      ? "、"
+      : locale === "en"
+        ? " and "
+        : locale === "es"
+          ? " y "
+          : locale === "it"
+            ? " e "
+            : " и ";
+  return `${head}${andWord}${items[items.length - 1]}`;
+}
+
+/**
+ * 生成一句「适用于 X、Y、Z 等某类运动轴的线缆保护」。
+ * 场景词来自该型号页的典型应用（按内宽分档 + 型号代码确定性抽取），
+ * 所以同系列不同型号的场景句也不完全相同。
+ */
+export function getApplicationPhrase(
+  spec: ApplicationSpecLike,
+  locale: Locale,
+  count = 3,
+): string {
+  const group = SERIES_GROUP[spec.seriesId];
+  if (!group) return "";
+  const apps = getApplicationsForSpec(spec, locale).slice(0, count);
+  if (apps.length === 0) return "";
+  const list = joinList(apps, locale);
+  const axle = AXLE_NOUN[group][locale];
+  switch (locale) {
+    case "zh":
+      return `适用于 ${list} 等${axle}的线缆保护。`;
+    case "en":
+      return `Used on ${list}.`;
+    case "vi":
+      return `Dùng cho ${list}.`;
+    case "es":
+      return `Se usa en ${list}.`;
+    case "it":
+      return `Impiegato su ${list}.`;
+    default:
+      return `Применяется на ${list}.`;
+  }
+}

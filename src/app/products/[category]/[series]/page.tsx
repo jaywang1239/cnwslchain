@@ -70,7 +70,27 @@ export async function generateMetadata({
       );
   const keywords = getSeriesDeepKeywords(params.series, locale);
   const path = localizeHref(`/products/${params.category}/${params.series}`, locale);
-  const title = seoTitle(`${seriesName} | ${category.name}`);
+  // 中文系列页的 title 原来只有「15系列 | 微型拖链系列」共 21 字，浪费近 40 个字符预算。
+  // 补上内高与内宽区间：这两个是采购方实际比对的参数，也是「内高15拖链」这类词的原词。
+  const seriesSpecs = getSpecsBySeries(params.category, params.series);
+  const seriesHeight = seriesSpecs[0]?.innerHeight;
+  const seriesWidths = seriesSpecs.map((item) => item.innerWidth);
+  const seriesMinW = Math.min(...seriesWidths);
+  const seriesMaxW = Math.max(...seriesWidths);
+  // 只有一个宽度档的系列（如 6 系列、80 系列）不写「10-10mm」这种重复区间。
+  const seriesWidthText =
+    seriesWidths.length > 0
+      ? seriesMinW === seriesMaxW
+        ? `内宽${seriesMinW}mm`
+        : `内宽${seriesMinW}-${seriesMaxW}mm`
+      : "";
+  const seriesCatShort = category.name.replace(/系列$/, "");
+  const title =
+    locale === "zh" && seriesHeight && seriesWidthText
+      ? seoTitle(
+          `${seriesName} 内高${seriesHeight}mm ${seriesCatShort} ${seriesWidthText}`,
+        )
+      : seoTitle(`${seriesName} | ${category.name}`);
   const imageSrc = category.imageSrc;
 
   return {
@@ -143,6 +163,12 @@ export default async function SeriesPage({
     medianInnerWidth(specs),
   );
   const applicationsLead = getApplicationsLeadForSeries(params.series, locale);
+  // H1 原来只有「15系列」三个字，是全站最强加权位里最浪费的一处。
+  // 补成品类 + 内高：「15系列 内高 15mm 微型拖链」，与 title、正文同位对齐。
+  const seriesHeading =
+    locale === "zh" && specs.length > 0
+      ? `${series.name} 内高 ${specs[0].innerHeight}mm ${category.name.replace(/系列$/, "")}`
+      : series.name;
 
   return (
     <>
@@ -193,7 +219,7 @@ export default async function SeriesPage({
               {category.name}
             </p>
             <h1 className="mt-2 text-3xl font-bold text-white sm:text-4xl">
-              {series.name}
+              {seriesHeading}
             </h1>
             {detail && (
               <p className="mt-4 max-w-3xl text-white/80">

@@ -34,8 +34,10 @@ import { absoluteUrl, localeAlternates } from "@/lib/site";
 import { seoTitle } from "@/lib/seo";
 import {
   getApplicationsForSpec,
+  getApplicationPhrase,
   getApplicationsLeadForSeries,
 } from "@/lib/product-applications";
+import { buildSpecImageAlt } from "@/lib/product-image-alt";
 
 interface SpecPageProps {
   /** Next.js 15 起动态路由参数为 Promise，需 await 后使用。 */
@@ -91,15 +93,21 @@ export async function generateMetadata({
       ? `弯曲半径 ${spec.bendRadii.map((r) => `R${r}`).join(" / ")}。`
       : "";
 
+  // 场景短语：把「典型应用」的设备名提到 meta description，搜索摘要里就能看到
+  // 「适用于 直线模组、精密滑台…」，既提点击率也强化页面主题。
+  // 只取 2 个词：中文摘要超过约 120 字、英文超过 160 字符会被 SERP 截断，
+  // 场景词多了反而挤掉后半段的「图纸/样品」卖点。
+  const appPhrase = getApplicationPhrase(spec, locale, 2);
+
   const descriptionByLocale = {
     zh:
       spec.seoDescription ??
-      `${spec.code}，内高 ${spec.innerHeight}mm、内宽 ${spec.innerWidth}mm，${material}。${bendText}${catShort}规格参数、结构图与选型说明，可提供 3D 图纸、样品测试与非标定制。`,
-    en: `${spec.code}, inner height ${spec.innerHeight} mm / inner width ${spec.innerWidth} mm, ${material}.`,
-    vi: `${spec.code}, chiều cao trong ${spec.innerHeight} mm / chiều rộng trong ${spec.innerWidth} mm, ${material}.`,
-    es: `${spec.code}, altura interior ${spec.innerHeight} mm / ancho interior ${spec.innerWidth} mm, ${material}.`,
-    it: `${spec.code}, altezza interna ${spec.innerHeight} mm / larghezza interna ${spec.innerWidth} mm, ${material}.`,
-    ru: `${spec.code}, внутренняя высота ${spec.innerHeight} мм / внутренняя ширина ${spec.innerWidth} мм, ${material}.`,
+      `${spec.code}，内高 ${spec.innerHeight}mm、内宽 ${spec.innerWidth}mm，${material}。${bendText}${appPhrase}提供 3D 图纸与样品测试。`,
+    en: `${spec.code}, H ${spec.innerHeight} mm / W ${spec.innerWidth} mm, ${material}. ${appPhrase} 3D drawings available.`,
+    vi: `${spec.code}, cao ${spec.innerHeight} mm / rộng ${spec.innerWidth} mm, ${material}. ${appPhrase} Bản vẽ 3D có sẵn.`,
+    es: `${spec.code}, alto ${spec.innerHeight} mm / ancho ${spec.innerWidth} mm, ${material}. ${appPhrase} Planos 3D disponibles.`,
+    it: `${spec.code}, altezza ${spec.innerHeight} mm / larghezza ${spec.innerWidth} mm, ${material}. ${appPhrase} Disegni 3D disponibili.`,
+    ru: `${spec.code}, высота ${spec.innerHeight} мм / ширина ${spec.innerWidth} мм, ${material}. ${appPhrase} 3D-чертежи по запросу.`,
   } as const;
   const description = descriptionByLocale[locale];
   const primaryImage = spec.images?.[0]?.src;
@@ -132,6 +140,9 @@ export async function generateMetadata({
               `内高${spec.innerHeight}拖链`,
               `内宽${spec.innerWidth}拖链`,
               `${material}拖链`,
+              ...getApplicationsForSpec(spec, locale)
+                .slice(0, 2)
+                .map((app) => `${app}拖链`),
               "尼龙拖链",
               "塑料拖链",
               "拖链型号规格",
@@ -214,10 +225,12 @@ export default async function SpecPage({
   const openType = localizeOpenType(spec.openType, locale);
   const material = localizeMaterial(spec.material, locale);
   const galleryImages =
-    spec.images?.map((image) => ({
+    spec.images?.map((image, index) => ({
       ...image,
-      alt: localizeImageAlt(image.alt, locale, spec.code),
+      alt: buildSpecImageAlt(spec, image.alt, index, locale),
     })) ?? [];
+  // 结构化数据里的场景句，与 meta description 用同一份文案，保持一致。
+  const structuredAppPhrase = getApplicationPhrase(spec, locale, 2);
 
   const jsonLdScripts = [
     buildBreadcrumbJsonLd(breadcrumbs, pagePath),
@@ -228,6 +241,7 @@ export default async function SpecPage({
       pagePath,
       displayTitle,
       locale,
+      structuredAppPhrase,
     ),
     ...(faqs.length > 0 ? [buildFaqJsonLd(faqs)] : []),
   ];

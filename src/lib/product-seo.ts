@@ -48,13 +48,18 @@ export function buildProductJsonLd(
   pageUrl: string,
   displayTitle: string,
   locale: Locale = "zh",
+  /** 场景短语（典型应用）：拼进 description，让结构化数据带上真实用途 */
+  applicationPhrase?: string,
 ) {
-  const description = localizeSpecSeoDescription(
+  const baseDescription = localizeSpecSeoDescription(
     spec,
     categoryName,
     seriesName,
     locale,
   );
+  const description = applicationPhrase
+    ? `${baseDescription}${applicationPhrase}`
+    : baseDescription;
   const { brand, legalName } = brandForLocale(locale);
 
   return {
