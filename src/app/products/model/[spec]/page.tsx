@@ -96,8 +96,12 @@ export async function generateMetadata({
   // 场景短语：把「典型应用」的设备名提到 meta description，搜索摘要里就能看到
   // 「适用于 直线模组、精密滑台…」，既提点击率也强化页面主题。
   // 只取 2 个词：中文摘要超过约 120 字、英文超过 160 字符会被 SERP 截断，
-  // 场景词多了反而挤掉后半段的「图纸/样品」卖点。
-  const appPhrase = getApplicationPhrase(spec, locale, 2);
+  // 场景词多了反而挤掉后半段的「图纸/样品」卖点。俄语词条本身最长，只放 1 个。
+  const appPhrase = getApplicationPhrase(
+    spec,
+    locale,
+    locale === "ru" ? 1 : 2,
+  );
 
   const descriptionByLocale = {
     zh:
@@ -107,7 +111,7 @@ export async function generateMetadata({
     vi: `${spec.code}, cao ${spec.innerHeight} mm / rộng ${spec.innerWidth} mm, ${material}. ${appPhrase} Bản vẽ 3D có sẵn.`,
     es: `${spec.code}, alto ${spec.innerHeight} mm / ancho ${spec.innerWidth} mm, ${material}. ${appPhrase} Planos 3D disponibles.`,
     it: `${spec.code}, altezza ${spec.innerHeight} mm / larghezza ${spec.innerWidth} mm, ${material}. ${appPhrase} Disegni 3D disponibili.`,
-    ru: `${spec.code}, высота ${spec.innerHeight} мм / ширина ${spec.innerWidth} мм, ${material}. ${appPhrase} 3D-чертежи по запросу.`,
+    ru: `${spec.code}, ${spec.innerHeight}×${spec.innerWidth} мм, ${material}. ${appPhrase} 3D-чертежи по запросу.`,
   } as const;
   const description = descriptionByLocale[locale];
   const primaryImage = spec.images?.[0]?.src;
@@ -230,7 +234,11 @@ export default async function SpecPage({
       alt: buildSpecImageAlt(spec, image.alt, index, locale),
     })) ?? [];
   // 结构化数据里的场景句，与 meta description 用同一份文案，保持一致。
-  const structuredAppPhrase = getApplicationPhrase(spec, locale, 2);
+  const structuredAppPhrase = getApplicationPhrase(
+    spec,
+    locale,
+    locale === "ru" ? 1 : 2,
+  );
 
   const jsonLdScripts = [
     buildBreadcrumbJsonLd(breadcrumbs, pagePath),

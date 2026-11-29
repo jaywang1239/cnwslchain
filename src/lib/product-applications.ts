@@ -1645,10 +1645,12 @@ const AXLE_NOUN: Record<ApplicationGroup, Record<Locale, string>> = {
 
 function joinList(items: readonly string[], locale: Locale): string {
   if (items.length <= 1) return items.join("");
-  const joinZh = locale === "zh" || locale === "vi";
-  const head = items.slice(0, -1).join(joinZh ? "、" : ", ");
+  // 中文用顿号；越南语虽然也用顿号分隔，但连接词是「và」，不能套中文版。
+  const head = items
+    .slice(0, -1)
+    .join(locale === "zh" ? "、" : ", ");
   const andWord =
-    locale === "zh" || locale === "vi"
+    locale === "zh"
       ? "、"
       : locale === "en"
         ? " and "
@@ -1656,7 +1658,9 @@ function joinList(items: readonly string[], locale: Locale): string {
           ? " y "
           : locale === "it"
             ? " e "
-            : " и ";
+            : locale === "vi"
+              ? " và "
+              : " и ";
   return `${head}${andWord}${items[items.length - 1]}`;
 }
 
@@ -1688,6 +1692,8 @@ export function getApplicationPhrase(
     case "it":
       return `Impiegato su ${list}.`;
     default:
-      return `Применяется на ${list}.`;
+      // 俄语不能用「Применяется на + 主格」——设备名是主格，介词后要变前置格。
+      // 换成冒号句式，后面直接接主格，语法正确且不用为几十个设备名逐个备变格形。
+      return `Типичное применение: ${list}.`;
   }
 }
