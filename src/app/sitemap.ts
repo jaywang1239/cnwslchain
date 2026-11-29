@@ -13,6 +13,7 @@ import { siteConfig } from "@/lib/site";
 import {
   MODEL_LAST_MODIFIED,
   SITE_BUILT_AT,
+  TAXONOMY_LAST_MODIFIED,
   pageLastModified,
 } from "@/lib/sitemap-dates";
 
@@ -233,10 +234,10 @@ function buildSitemap(): MetadataRoute.Sitemap {
 
   const productRoutes: MetadataRoute.Sitemap = [
     ...getAllCategoryParams().flatMap(({ category }) =>
-      withLocales(`/products/${category}`, 0.85),
+      withLocales(`/products/${category}`, 0.85, TAXONOMY_LAST_MODIFIED),
     ),
     ...getAllSeriesParams().flatMap(({ category, series }) =>
-      withLocales(`/products/${category}/${series}`, 0.8),
+      withLocales(`/products/${category}/${series}`, 0.8, TAXONOMY_LAST_MODIFIED),
     ),
     ...getAllModelParams().flatMap(({ spec }) =>
       withLocales(`/products/model/${spec}`, 0.75, MODEL_LAST_MODIFIED),

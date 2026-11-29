@@ -20,7 +20,19 @@ export const SITE_BUILT_AT = new Date("2026-09-07T00:00:00.000Z");
  * title（429 页宽度超 60 修复 + 半截系列名回落）；11-17 03737b94 删了全部
  * 型号页 Product JSON-LD 的空壳 offers。六个语种全部受影响，故整批刷到 11-16。
  */
-export const MODEL_LAST_MODIFIED = new Date("2026-11-16T00:00:00.000Z");
+export const MODEL_LAST_MODIFIED = new Date("2026-11-29T00:00:00.000Z");
+/*
+ * 产品目录页（/products/<大类>）与系列页（/products/<大类>/<系列>）的
+ * 真实内容变更日期（2026-11-29）。
+ *
+ * 依据：11-29 四个提交给六语种产品页加了「典型应用」标签（数据来自
+ * 设备产品清单的真实设备名）、给系列页 H1/title 补了内高与内宽区间、
+ * 给型号页补了 image alt / meta description / keywords / Product JSON-LD。
+ * 这批页面此前一直吃 SITE_BUILT_AT(9-07)，sitemap 里等于声明「三个月没动」，
+ * 直接压掉 Google 的重抓优先级。
+ */
+export const TAXONOMY_LAST_MODIFIED = new Date("2026-11-29T00:00:00.000Z");
+
 
 /**
  * 静态页的真实内容变更日期。

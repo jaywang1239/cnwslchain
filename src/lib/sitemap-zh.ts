@@ -8,6 +8,7 @@ import {
 import { siteConfig } from "@/lib/site";
 import {
   MODEL_LAST_MODIFIED,
+  TAXONOMY_LAST_MODIFIED,
   SITE_BUILT_AT,
   pageLastModified,
 } from "@/lib/sitemap-dates";
@@ -123,13 +124,13 @@ function rows(): Row[] {
     },
     ...getAllCategoryParams().map(({ category }) => ({
       path: `/products/${category}`,
-      lastModified: SITE_BUILT_AT,
+      lastModified: TAXONOMY_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.85,
     })),
     ...getAllSeriesParams().map(({ category, series }) => ({
       path: `/products/${category}/${series}`,
-      lastModified: SITE_BUILT_AT,
+      lastModified: TAXONOMY_LAST_MODIFIED,
       changeFrequency: "weekly",
       priority: 0.8,
     })),
