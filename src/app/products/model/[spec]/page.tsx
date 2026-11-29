@@ -33,7 +33,7 @@ import { getRequestLocale } from "@/lib/request-locale";
 import { absoluteUrl, localeAlternates } from "@/lib/site";
 import { seoTitle } from "@/lib/seo";
 import {
-  getApplicationsForSeries,
+  getApplicationsForSpec,
   getApplicationsLeadForSeries,
 } from "@/lib/product-applications";
 
@@ -202,8 +202,8 @@ export default async function SpecPage({
       ? spec.features
       : getDefaultSpecFeatures(spec, locale);
   const faqs = locale === "zh" ? (spec.faqs ?? []) : [];
-  // 典型应用：数据来自 2026-11-28 客户设备清单的选型要点，按系列继承，不改 data/ 原始数据。
-  const applications = getApplicationsForSeries(spec.seriesId, locale);
+  // 典型应用：数据来自 2026-11-28 客户设备清单的选型要点，按内宽分档 + 型号代码抽取，不改 data/ 原始数据。
+  const applications = getApplicationsForSpec(spec, locale);
   const applicationsLead = getApplicationsLeadForSeries(spec.seriesId, locale);
   const breadcrumbs = buildProductBreadcrumbs(
     category.id,

@@ -31,6 +31,7 @@ import { absoluteUrl, localeAlternates } from "@/lib/site";
 import {
   getApplicationsForSeries,
   getApplicationsLeadForSeries,
+  medianInnerWidth,
 } from "@/lib/product-applications";
 
 interface SeriesPageProps {
@@ -135,8 +136,12 @@ export default async function SeriesPage({
   // 中文系列页的深度内容（仅 zh；其他语种为 undefined，渲染与之前一致）
   const deep = getSeriesDeepCopy(params.series, locale);
   const seriesImage = `/images/products/series/${series.id}/a.webp`;
-  // 典型应用：按系列继承客户设备清单里的选型要点场景。
-  const applications = getApplicationsForSeries(params.series, locale);
+  // 典型应用：按系列代表内宽（型号中位数）选档，与型号页的分档口径一致。
+  const applications = getApplicationsForSeries(
+    params.series,
+    locale,
+    medianInnerWidth(specs),
+  );
   const applicationsLead = getApplicationsLeadForSeries(params.series, locale);
 
   return (
