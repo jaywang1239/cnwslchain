@@ -38,6 +38,10 @@ import {
   getApplicationsLeadForSeries,
 } from "@/lib/product-applications";
 import { buildSpecImageAlt } from "@/lib/product-image-alt";
+import {
+  buildSpecAdditionalProperties,
+  getSpecSizingCopy,
+} from "@/lib/product-spec-insights";
 
 interface SpecPageProps {
   /** Next.js 15 起动态路由参数为 Promise，需 await 后使用。 */
@@ -239,18 +243,36 @@ export default async function SpecPage({
     locale,
     locale === "ru" ? 1 : 2,
   );
+  // 选型数据：由内宽/内高/弯曲半径算出的独有数字（线束容量、单根外径上限、
+  // 安装净空、系列内排位、同内宽跨系列对比）。用来挡住「同系列型号正文只差
+  // 一个内宽数字」的同质化——这批数字每个型号都不同，且能直接回答买家
+  // 第一个问题：我这把线塞得进去吗。口径与免责见 product-spec-insights.ts。
+  const sizingCopy = getSpecSizingCopy(spec, locale);
 
+  const productJsonLd = buildProductJsonLd(
+    spec,
+    category.name,
+    series.name,
+    pagePath,
+    displayTitle,
+    locale,
+    structuredAppPhrase,
+  );
+  // 把页面上的选型数字同步进 Product 结构化数据（additionalProperty），
+  // 数值与正文卡片完全一致，避免 schema 与可见内容对不上。
+  const sizingProps = buildSpecAdditionalProperties(spec, locale);
   const jsonLdScripts = [
     buildBreadcrumbJsonLd(breadcrumbs, pagePath),
-    buildProductJsonLd(
-      spec,
-      category.name,
-      series.name,
-      pagePath,
-      displayTitle,
-      locale,
-      structuredAppPhrase,
-    ),
+    sizingProps.length > 0
+      ? {
+          ...productJsonLd,
+          additionalProperty: sizingProps.map((item) => ({
+            "@type": "PropertyValue",
+            name: item.name,
+            value: item.value,
+          })),
+        }
+      : productJsonLd,
     ...(faqs.length > 0 ? [buildFaqJsonLd(faqs)] : []),
   ];
 
@@ -408,6 +430,63 @@ export default async function SpecPage({
           </div>
         </section>
 
+        {sizingCopy && (
+          <section className="border-t border-gray-200 bg-white px-4 py-10 sm:px-6 lg:px-8">
+            <div className="mx-auto max-w-7xl">
+              <h2 className="text-lg font-semibold text-brand-primary">
+                {sizingCopy.title}
+              </h2>
+              <p className="mt-2 max-w-4xl text-sm leading-relaxed text-foreground/70">
+                {sizingCopy.lead}
+              </p>
+              <dl className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {sizingCopy.cards.map((card) => (
+                  <div
+                    key={card.label}
+                    className="rounded-xl border border-gray-200 bg-gray-50 p-4"
+                  >
+                    <dt className="text-xs leading-snug text-foreground/60">
+                      {card.label}
+                    </dt>
+                    <dd className="mt-1.5 text-lg font-semibold text-brand-primary">
+                      {card.value}
+                    </dd>
+                    {card.sub ? (
+                      <dd className="mt-0.5 text-xs text-foreground/50">
+                        {card.sub}
+                      </dd>
+                    ) : null}
+                  </div>
+                ))}
+              </dl>
+              <p className="mt-6 max-w-4xl text-sm leading-relaxed text-foreground/70">
+                {sizingCopy.seriesLine}
+              </p>
+              {sizingCopy.crossLinks.length > 0 && sizingCopy.crossTitle ? (
+                <div className="mt-4">
+                  <p className="text-sm font-medium text-brand-primary">
+                    {sizingCopy.crossTitle}
+                  </p>
+                  <ul className="mt-2 flex flex-wrap gap-2">
+                    {sizingCopy.crossLinks.map((link) => (
+                      <li key={link.specId}>
+                        <Link
+                          href={localizeHref(getSpecPath(link.specId), locale)}
+                          className="inline-block rounded-md border border-gray-200 px-3 py-1.5 text-sm text-brand-primary transition-colors hover:border-brand-secondary hover:bg-brand-secondary/5"
+                        >
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+              <p className="mt-4 max-w-4xl text-xs leading-relaxed text-foreground/50">
+                {sizingCopy.note}
+              </p>
+            </div>
+          </section>
+        )}
         <section className="px-4 py-10 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <h2 className="text-lg font-semibold text-brand-primary">
