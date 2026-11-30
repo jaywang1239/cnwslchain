@@ -5,11 +5,12 @@
  * data/news.json 里的 content 一直是纯文本，详情页只按空行切段落。证书类、
  * 展会回顾类新闻经常要放小标题和数据表，纯段落会挤成一坨、可读性差。
  *
- * 这里只支持四种最小语法，够用且不会把编辑端搞复杂：
+ * 这里只支持五种最小语法，够用且不会把编辑端搞复杂：
  *   ## 小标题        → heading(2)
  *   ### 小标题       → heading(3)
  *   - 条目（每行）    → list
  *   | 单元格 | 单元格 | → table（第一行为表头，| --- | 分隔行自动跳过）
+ *   ![图注](/路径.webp|1200x900) → image（尺寸可省略）
  *   其余              → paragraph
  *
  * 兼容性：老文章的内容里没有这些符号，全部落到 paragraph 分支，渲染结果与
@@ -66,6 +67,28 @@ export function parseNewsBlocks(content: string): NewsBlock[] {
       blocks.push({
         type: "list",
         items: lines.map((line) => line.slice(2).trim()).filter(Boolean),
+      });
+      continue;
+    }
+
+    /*
+     * 正文插图（2026-11-30 补）。
+     *
+     * 此前 `IMAGE_LINE` 与 `NewsBlock` 的 image 分支、详情页的 figure 渲染
+     * 三处都已就位，唯独这里没有接：`![图注](...)` 会一直落到 paragraph，
+     * 页面上原样打印一行 Markdown。企业新闻要配现场图，顺手补上。
+     *
+     * 宽高必须给真值（Next/Image 靠它算比例、避免布局抖动）；省略时
+     * 回落 3:2，宁可比例有偏差也不留 0 值让 next/image 报错。
+     */
+    const imageMatch = IMAGE_LINE.exec(lines[0]);
+    if (imageMatch) {
+      blocks.push({
+        type: "image",
+        alt: imageMatch[1].trim(),
+        src: imageMatch[2].trim(),
+        width: imageMatch[3] ? Number(imageMatch[3]) : 1200,
+        height: imageMatch[4] ? Number(imageMatch[4]) : 800,
       });
       continue;
     }
