@@ -15,6 +15,7 @@ import {
   SITE_BUILT_AT,
   TAXONOMY_LAST_MODIFIED,
   pageLastModified,
+  seriesLastModified,
 } from "@/lib/sitemap-dates";
 
 /**
@@ -237,7 +238,7 @@ function buildSitemap(): MetadataRoute.Sitemap {
       withLocales(`/products/${category}`, 0.85, TAXONOMY_LAST_MODIFIED),
     ),
     ...getAllSeriesParams().flatMap(({ category, series }) =>
-      withLocales(`/products/${category}/${series}`, 0.8, TAXONOMY_LAST_MODIFIED),
+      withLocales(`/products/${category}/${series}`, 0.8, seriesLastModified(series)),
     ),
     ...getAllModelParams().flatMap(({ spec }) =>
       withLocales(`/products/model/${spec}`, 0.75, MODEL_LAST_MODIFIED),

@@ -10,7 +10,8 @@ import type { CategoryDeepCopy } from "@/lib/product-deep-copy";
  * 数字（内宽档位、半径档位、规格数）全部取自 data/product-specs.json，
  * 改规格表后请回头核对这些文字里的数字。
  *
- * 系列页 title 仍由 seoTitle() 统一生成，这里只提供 metaDescription，避免标题规则分裂。
+ * 系列页 title 仍由 seoTitle() 统一生成，这里除 metaDescription 外，还为单规格系列
+ * 提供 title 的差异化尾巴（getSeriesTitleFocus），避免标题规则分裂。
  */
 export type SeriesDeepCopy = Omit<CategoryDeepCopy, "heading" | "metaTitle">;
 
@@ -62,7 +63,7 @@ const ZH: Record<string, SeriesDeepCopy> = {
     ],
   },
   "6": {
-    metaDescription: "6系列桥式拖链，内高 6mm、内宽 10mm、弯曲半径 R18，PA6+GF30 玻纤增强尼龙。含适用工况、与相邻系列的选型分界、安装尺寸限制与常见问题，规格表可直接查型号。",
+    metaDescription: "6 系列内高 6mm、内宽 10mm、弯曲半径 R18，PA6+GF30 玻纤增强尼龙。用于 12mm 左右夹层里 10 系列会顶盖板的场合，比 10 系列矮 4mm，是微型系列里最矮的一档。",
     lead: "6 系列只有内高 6mm、内宽 10mm、弯曲半径 R18 这一个规格。它存在的意义不是覆盖宽度，而是在 10 系列腾不出 10mm 高度的时候，给出一个刚好落在中间的矮档。典型用法是两根并排的细线（编码器 + 气管）在 10mm 左右的夹层里往返。",
     sections: [
       {
@@ -530,7 +531,7 @@ const ZH: Record<string, SeriesDeepCopy> = {
     ],
   },
   "80": {
-    metaDescription: "80系列桥式拖链，内高 80mm、内宽 100mm、弯曲半径 R150 / R200 / R250 / R300，PA6+GF30 玻纤增强尼龙。含适用工况、与相邻系列的选型分界、安装尺寸限制与常见问题，规格表可直接查型号。",
+    metaDescription: "80 系列是目录里内高最大的一档：内高 80mm、内宽 100mm、弯曲半径 R150–R300，PA6+GF30 玻纤增强尼龙。为超粗单根电缆或需极大浮动间隙的工况准备，含与 65 系列的选型分界和安装高度提醒。",
     lead: "80 系列是目录里内高最大的一档：内高 80mm、内宽 100mm、弯曲半径 R150 / R200 / R250 / R300。规格只有一个，定位也很明确——内高必须够、但线束宽度并不夸张的场合，典型是超粗单根电缆或者需要极大浮动间隙的工况。",
     sections: [
       {
@@ -852,7 +853,7 @@ const ZH: Record<string, SeriesDeepCopy> = {
     ],
   },
   "wwc15": {
-    metaDescription: "WWC15 无尘拖链，内高 15mm、内宽 25mm、弯曲半径 R40 / R50 / R60 / R70，TPU 低发尘结构，用于洁净室与半导体设备走线。含适用边界、与相邻型号分界、安装注意与常见问题。",
+    metaDescription: "WWC15 是无尘拖链的入门档：内高 15mm、内宽 25mm、TPU 低发尘，弯曲半径 R40–R70。用于半导体、面板、医药、精密光学这类不允许普通尼龙拖链的洁净场景，含适用边界与相邻型号的分界。",
     lead: "WWC15 是无尘拖链系列的入门型号：内高 15mm、内宽 25mm、弯曲半径 R40 / R50 / R60 / R70，材料是 TPU。它服务的是半导体、面板、医药、精密光学这类对颗粒物敏感的场景——普通尼龙拖链在这里不是「不够好」，而是「不允许」。",
     sections: [
       {
@@ -898,7 +899,7 @@ const ZH: Record<string, SeriesDeepCopy> = {
     ],
   },
   "wwc18": {
-    metaDescription: "WWC18 无尘拖链，内高 18mm、内宽 32mm、弯曲半径 R40 / R50 / R60 / R70，TPU 低发尘结构，用于洁净室与半导体设备走线。含适用边界、与相邻型号分界、安装注意与常见问题。",
+    metaDescription: "WWC18 内高 18mm、内宽 32mm、TPU 低发尘，弯曲半径 R40–R70。相比 WWC15 内高与内宽同时放大，能走的线束更多，是洁净室里中等规模走线的常见选择，含与相邻型号的分界。",
     lead: "WWC18 内高 18mm、内宽 32mm、弯曲半径 R40 / R50 / R60 / R70，TPU 材料。相比 WWC15，内高和内宽同时放大，能走的线束数量更多，是洁净室里中等规模走线的常见选择。",
     sections: [
       {
@@ -944,7 +945,7 @@ const ZH: Record<string, SeriesDeepCopy> = {
     ],
   },
   "wwc22": {
-    metaDescription: "WWC22 无尘拖链，内高 22mm、内宽 40mm、弯曲半径 R40 / R50 / R60 / R70，TPU 低发尘结构，用于洁净室与半导体设备走线。含适用边界、与相邻型号分界、安装注意与常见问题。",
+    metaDescription: "WWC22 内高 22mm、内宽 40mm、TPU 低发尘，弯曲半径 R40–R70。内宽 40mm 能覆盖多数洁净室设备的走线量，内高又不像 28 / 35 那样占空间，是无尘系列里线束密度最均衡的一档。",
     lead: "WWC22 内高 22mm、内宽 40mm、弯曲半径 R40 / R50 / R60 / R70，TPU 材料。它是无尘系列里承接线束密度最均衡的一档——内宽 40mm 能满足大多数洁净室设备的走线需求，同时内高又不是特别占空间。",
     sections: [
       {
@@ -990,7 +991,7 @@ const ZH: Record<string, SeriesDeepCopy> = {
     ],
   },
   "wwc28": {
-    metaDescription: "WWC28 无尘拖链，内高 28mm、内宽 65mm、弯曲半径 R40 / R60 / R70 / R90，TPU 低发尘结构，用于洁净室与半导体设备走线。含适用边界、与相邻型号分界、安装注意与常见问题。",
+    metaDescription: "WWC28 是无尘系列里唯一送过 Fraunhofer IPA 洁净测试的型号，ISO Class 1，报告号 ZH 2608-1800。内高 28mm、内宽 65mm、TPU 白色，弯曲半径 R40–R90，含报告能证明什么与不能证明什么。",
     lead: "WWC28 内高 28mm、内宽 65mm、弯曲半径 R40 / R60 / R70 / R90，TPU 白色。它是无尘系列里唯一送过洁净室颗粒物测试的型号——Fraunhofer IPA 按 ISO 14644-14 测试，0.5 / 1.0 / 2.0 m/s 三档速度下结果均为 ISO Class 1。",
     sections: [
       {
@@ -1040,7 +1041,7 @@ const ZH: Record<string, SeriesDeepCopy> = {
     ],
   },
   "wwc35": {
-    metaDescription: "WWC35 无尘拖链，内高 35mm、内宽 65mm、弯曲半径 R60 / R70 / R90，TPU 低发尘结构，用于洁净室与半导体设备走线。含适用边界、与相邻型号分界、安装注意与常见问题。",
+    metaDescription: "WWC35 是无尘系列里最大的一档：内高 35mm、内宽 65mm、TPU 低发尘，弯曲半径 R60–R90。线束里有较粗动力线、又不允许发尘时用这一档，含适用边界与相邻型号分界。",
     lead: "WWC35 是无尘系列里最大的一型：内高 35mm、内宽 65mm、弯曲半径 R60 / R70 / R90，TPU 材料。线束里需要走较粗的动力线、又不允许发尘的场合，这一档是上限。",
     sections: [
       {
@@ -1310,6 +1311,38 @@ export function getSeriesDeepKeywords(
 ): string[] | undefined {
   if (locale !== "zh") return undefined;
   return ZH_KEYWORDS[seriesId];
+}
+
+/**
+ * 单规格系列的 title 差异化尾巴（2026-11-30）。
+ *
+ * 背景：下面 7 个系列在 data/product-specs.json 里只有 1 个内宽档，系列页 title
+ * 原先写「内高 Xmm 品类 内宽 Ymm」，与它唯一的型号页 title（拖链28X65_WWC28-28-65_…）
+ * 在「WWC28 / 内高28 / 内宽65」三个词上完全重合，两页互相压制排名。
+ *
+ * 分工口径：
+ *   系列页 → 系列名 + 内高 + 认证/场景/结构（回答「这一档是什么、凭什么信」）
+ *   型号页 → 完整型号 + 内高×内宽（回答「这个尺寸的具体规格」）
+ * 所以单规格系列页不再把内宽写进 title，改写该系列独有的差异点。
+ * 多内宽系列（5/7/10/15/18/20/25/30/45/65 与各静音系列）本来写的是区间，
+ * 不构成与型号页的同词竞争，保持原样。
+ */
+const SERIES_TITLE_FOCUS: Record<string, string> = {
+  wwc15: "洁净室入门档",
+  wwc18: "中等线束 洁净室常用",
+  wwc22: "线束密度最均衡",
+  wwc28: "IPA 洁净测试 ISO Class 1",
+  wwc35: "最大档 粗动力线",
+  "80": "超粗电缆专用",
+  "6": "12mm 夹层矮档",
+};
+
+export function getSeriesTitleFocus(
+  seriesId: string,
+  locale: string,
+): string | undefined {
+  if (locale !== "zh") return undefined;
+  return SERIES_TITLE_FOCUS[seriesId];
 }
 
 const ZH_KEYWORDS: Record<string, string[]> = {

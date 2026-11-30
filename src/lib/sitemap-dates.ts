@@ -36,6 +36,34 @@ export const MODEL_LAST_MODIFIED = new Date("2026-11-30T00:00:00.000Z");
  */
 export const TAXONOMY_LAST_MODIFIED = new Date("2026-11-29T00:00:00.000Z");
 
+/**
+ * 系列页单独的真实内容变更日期（2026-11-30）。
+ *
+ * 依据：11-30 把 7 个单规格系列（wwc15/18/22/28/35、heavy-80、micro-6）的
+ * 中文 title 与 meta description 从「内高 X 内宽 Y」改为「内高 + 认证/场景」，
+ * 与各自唯一的型号页做词分工；同时在单规格系列页加了「只有一个规格」的引导。
+ * 大类页本次没动，继续用 TAXONOMY_LAST_MODIFIED(11-29)，不虚报。
+ */
+export const SERIES_LAST_MODIFIED = new Date("2026-11-30T00:00:00.000Z");
+
+/**
+ * 11-30 真正改过内容的系列 id（只有这 7 个）。
+ *
+ * 为什么列清单而不整批刷：23 个系列里只有这 7 个是「单内宽系列」，
+ * 它们的 title/desc 才做了词分工；其余 16 个多内宽系列写在 title 里的
+ * 是内宽区间（如「内宽25-103mm」），与型号页不构成同词竞争，本次一个字没动。
+ * 整批刷成 11-30 等于告诉 Google「这 27 页都变了」，是虚报，会降低该站
+ * lastmod 的可信度 —— 11-29 那轮刚因为「改了不刷」吃过亏，反向错误同样要避免。
+ */
+const SERIES_REFRESHED_1130 = new Set(["wwc15", "wwc18", "wwc22", "wwc28", "wwc35", "80", "6"]);
+
+/** 取某个系列页的真实 lastmod；未在 11-30 改动清单里的回落 TAXONOMY。 */
+export function seriesLastModified(seriesId: string): Date {
+  return SERIES_REFRESHED_1130.has(seriesId)
+    ? SERIES_LAST_MODIFIED
+    : TAXONOMY_LAST_MODIFIED;
+}
+
 
 /**
  * 静态页的真实内容变更日期。

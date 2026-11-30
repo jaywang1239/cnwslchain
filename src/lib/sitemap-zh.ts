@@ -8,6 +8,7 @@ import {
 import { siteConfig } from "@/lib/site";
 import {
   MODEL_LAST_MODIFIED,
+  seriesLastModified,
   TAXONOMY_LAST_MODIFIED,
   SITE_BUILT_AT,
   pageLastModified,
@@ -130,7 +131,7 @@ function rows(): Row[] {
     })),
     ...getAllSeriesParams().map(({ category, series }) => ({
       path: `/products/${category}/${series}`,
-      lastModified: TAXONOMY_LAST_MODIFIED,
+      lastModified: seriesLastModified(series),
       changeFrequency: "weekly",
       priority: 0.8,
     })),

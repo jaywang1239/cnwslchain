@@ -22,6 +22,7 @@ import {
 import {
   getSeriesDeepCopy,
   getSeriesDeepKeywords,
+  getSeriesTitleFocus,
 } from "@/lib/product-series-copy";
 import { localizeHref, localizeSeriesName } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/messages";
@@ -85,10 +86,15 @@ export async function generateMetadata({
         : `内宽${seriesMinW}-${seriesMaxW}mm`
       : "";
   const seriesCatShort = category.name.replace(/系列$/, "");
+  // 单规格系列（内宽只有一档）不再把内宽写进 title：那个尺寸词归它唯一的型号页，
+  // 系列页改吃「系列名 + 内高 + 认证/场景」，两页各守一个主词（2026-11-30）。
+  const titleFocus = getSeriesTitleFocus(params.series, locale);
   const title =
     locale === "zh" && seriesHeight && seriesWidthText
       ? seoTitle(
-          `${seriesName} 内高${seriesHeight}mm ${seriesCatShort} ${seriesWidthText}`,
+          titleFocus
+            ? `${seriesName} 内高${seriesHeight}mm ${seriesCatShort}｜${titleFocus}`
+            : `${seriesName} 内高${seriesHeight}mm ${seriesCatShort} ${seriesWidthText}`,
         )
       : seoTitle(`${seriesName} | ${category.name}`);
   const imageSrc = category.imageSrc;
@@ -268,6 +274,15 @@ export default async function SeriesPage({
               {copy.specsTitle}
             </h2>
             <p className="mt-2 text-sm text-foreground/60">{copy.seriesIntro}</p>
+            {specs.length === 1 && locale === "zh" ? (
+              <p className="mt-4 rounded-lg border border-brand-secondary/25 bg-white px-4 py-3 text-sm leading-relaxed text-foreground/70">
+                本系列在目录里只有{" "}
+                <strong className="text-brand-primary">{specs[0].code}</strong>{" "}
+                这一个规格（内高 {specs[0].innerHeight}mm × 内宽{" "}
+                {specs[0].innerWidth}mm），下面这张表就是全部规格。完整参数、3D
+                图纸与选型数据在型号页。
+              </p>
+            ) : null}
 
             {specs.length > 0 ? (
               <div className="mt-6 overflow-x-auto rounded-xl border border-gray-200 bg-white shadow-sm">

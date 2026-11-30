@@ -377,7 +377,9 @@ export default async function SpecPage({
                     )}
                     className="inline-flex items-center gap-2 rounded-md border border-brand-primary px-6 py-3 text-sm font-semibold text-brand-primary transition-colors hover:border-brand-secondary hover:text-brand-secondary"
                   >
-                    {copy.backToCategory}
+                    {locale === "zh"
+                      ? `查看 ${series.name.replace(/\s*系列$/, "")} 系列说明与选型分界`
+                      : copy.backToCategory}
                   </Link>
                 </div>
               </div>
