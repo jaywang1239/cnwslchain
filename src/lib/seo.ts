@@ -174,14 +174,14 @@ export function buildWebSiteJsonLd(locale: Locale) {
       name: copy.legalName,
       url: siteConfig.url,
     },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: `${siteConfig.url.replace(/\/$/, "")}${locale === "zh" ? "" : `/${locale}`}/products?q={search_term_string}`,
-      },
-      "query-input": "required name=search_term_string",
-    },
+    /*
+     * 不再输出 potentialAction/SearchAction。
+     * 原因：Google 已于 2024-11 下线站内搜索框（sitelinks search box），这段标记
+     * 不再带来任何展示；而原 target 指向 /products?q={search_term_string}，站内
+     * 产品页并不处理 q 参数，等于对外声明了一个假的搜索入口。Search Console 里
+     * 因它抓到的 /products?q={search_term_string} 字面网址，被记为「重复网页」
+     * 「备用网页」共 20 条噪音。删掉后不会再生成这类网址。
+     */
   };
 }
 

@@ -77,7 +77,7 @@ export function seriesLastModified(seriesId: string): Date {
  * 继续吃 SITE_BUILT_AT —— 虚报 lastmod 会被 Google 反向忽略，宁可标旧。
  */
 const PAGE_LAST_MODIFIED: Record<string, string> = {
-  "/about": "2026-10-22",
+  "/about": "2026-12-06",
   "/downloads": "2026-10-22",
   "/price": "2026-10-16",
   "/cases": "2026-10-16",

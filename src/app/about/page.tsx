@@ -82,11 +82,28 @@ export default function AboutPage() {
     },
   };
 
+  const videoLd = {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: `${copy.title} | ${messages.brandFull}`,
+    description: copy.metaDescription,
+    thumbnailUrl: [absoluteUrl("/images/about/factory.webp")],
+    uploadDate: "2026-12-06",
+    duration: "PT1M3S",
+    contentUrl: absoluteUrl("/videos/cnwsl-factory-promo.mp4"),
+    embedUrl: absoluteUrl(path),
+    inLanguage: locale,
+  };
+
   return (
     <div className="bg-gray-50">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(videoLd) }}
       />
       <section className="page-hero px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-7xl text-center">
@@ -107,16 +124,23 @@ export default function AboutPage() {
               ))}
             </div>
           </div>
-          <div className="relative aspect-[16/10] overflow-hidden rounded-xl border border-gray-200 bg-white">
-            <Image
-              src="/images/about/factory.webp"
-              alt={copy.factoryPhotoAlt}
-              fill
-              sizes="(max-width: 1024px) 100vw, 640px"
-              className="object-cover"
-              priority
-            />
-          </div>
+          <figure className="overflow-hidden rounded-xl border border-gray-200 bg-black">
+            <div className="relative aspect-video">
+              <video
+                className="h-full w-full object-cover"
+                controls
+                playsInline
+                preload="metadata"
+                poster="/images/about/factory.webp"
+                aria-label={copy.videoCaption}
+              >
+                <source src="/videos/cnwsl-factory-promo.mp4" type="video/mp4" />
+              </video>
+            </div>
+            <figcaption className="border-t border-gray-100 bg-white px-4 py-3 text-xs leading-relaxed text-foreground/60">
+              {copy.videoCaption}
+            </figcaption>
+          </figure>
         </div>
       </section>
 
