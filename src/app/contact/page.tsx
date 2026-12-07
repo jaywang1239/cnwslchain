@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
 import FactoryLocation from "@/components/FactoryLocation";
 import { factoryMapLinks } from "@/lib/factory-location";
@@ -44,7 +43,6 @@ export default function ContactPage() {
     { label: copy.labels.phone, value: siteConfig.phone, kind: "phone" as const },
     { label: copy.labels.fax, value: siteConfig.fax, kind: "text" as const },
     { label: copy.labels.email, value: siteConfig.email, kind: "email" as const },
-    { label: copy.labels.factory, value: messages.addressLines.factory, kind: "text" as const },
     { label: copy.labels.shenzhen, value: messages.addressLines.shenzhen, kind: "text" as const },
     { label: copy.labels.changzhou, value: messages.addressLines.changzhou, kind: "text" as const },
   ];
@@ -129,26 +127,6 @@ export default function ContactPage() {
               locale={locale}
               address={messages.addressLines.factory}
             />
-
-            <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
-              <div className="relative aspect-[16/10] bg-white">
-                <Image
-                  src="/images/contact/factory.webp"
-                  alt={copy.factoryPhotoAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  className="object-contain"
-                />
-              </div>
-              <div className="border-t border-gray-100 px-5 py-4 sm:px-8">
-                <h2 className="text-lg font-semibold text-brand-primary">
-                  {copy.labels.factory}
-                </h2>
-                <p className="mt-2 text-sm leading-relaxed text-foreground/70">
-                  {messages.addressLines.factory}
-                </p>
-              </div>
-            </div>
           </div>
         </div>
       </section>
