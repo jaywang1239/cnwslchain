@@ -24,7 +24,7 @@ export function generateMetadata(): Metadata {
   const copy = getMessages(locale).about;
   const path = localizeHref("/about", locale);
   const description = seoDescription(copy.metaDescription);
-  const factoryImage = absoluteUrl("/images/about/factory.webp");
+  const factoryImage = absoluteUrl("/images/about/workshop-material.webp");
 
   return {
     title: copy.metaTitle,
@@ -87,7 +87,7 @@ export default function AboutPage() {
     "@type": "VideoObject",
     name: `${copy.title} | ${messages.brandFull}`,
     description: copy.metaDescription,
-    thumbnailUrl: [absoluteUrl("/images/about/factory.webp")],
+    thumbnailUrl: [absoluteUrl("/images/about/workshop-material.webp")],
     uploadDate: "2026-12-06",
     duration: "PT1M3S",
     contentUrl: absoluteUrl("/videos/cnwsl-factory-promo.mp4"),
@@ -131,7 +131,7 @@ export default function AboutPage() {
                 controls
                 playsInline
                 preload="metadata"
-                poster="/images/about/factory.webp"
+                poster="/images/about/workshop-material.webp"
                 aria-label={copy.videoCaption}
               >
                 <source src="/videos/cnwsl-factory-promo.mp4" type="video/mp4" />
