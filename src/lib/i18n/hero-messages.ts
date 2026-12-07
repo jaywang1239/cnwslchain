@@ -6,7 +6,7 @@ import { defaultLocale } from "./config";
  *
  * 只为「无障碍 / 语义」服务，不参与视觉排版——页面上的可见文字仍是
  * messages.homePage 里的 heroTitle / heroSubtitle / heroCta，本文件不重复它们。
- * alts 与 slides 一一对应（顺序：1 数字线缆概念 → 2 AGV/AMR → 3 智能工厂）。
+ * alts 与 slides 一一对应（顺序：1 乐清产线实拍 → 2 AGV/AMR → 3 数字线缆概念）。
  */
 export type HeroMessages = {
   /** 轮播容器 aria-label */
@@ -25,9 +25,9 @@ const catalog: Record<Locale, HeroMessages> = {
     prev: "上一张",
     next: "下一张",
     alts: [
-      "CNWSL 尼龙拖链——线缆管理数字化示意",
+      "CNWSL 乐清工厂自动化注塑产线实拍",
       "智能升降 AGV/AMR 上的高柔性工程塑料拖链",
-      "智能工厂产线上的拖链与工业机器人",
+      "CNWSL 尼龙拖链——线缆管理数字化示意",
     ],
   },
   en: {
@@ -35,9 +35,9 @@ const catalog: Record<Locale, HeroMessages> = {
     prev: "Previous slide",
     next: "Next slide",
     alts: [
-      "CNWSL nylon cable carrier — digital cable management visual",
+      "CNWSL automated injection molding line at our Yueqing plant",
       "High-flexibility engineering-plastic cable carrier on a lifting AGV/AMR",
-      "Cable carriers and industrial robots on a smart factory line",
+      "CNWSL nylon cable carrier — digital cable management visual",
     ],
   },
   vi: {
@@ -45,9 +45,9 @@ const catalog: Record<Locale, HeroMessages> = {
     prev: "Ảnh trước",
     next: "Ảnh tiếp theo",
     alts: [
-      "Máng cáp nylon CNWSL — hình ảnh quản lý cáp kỹ thuật số",
+      "Dây chuyền ép phun tự động của CNWSL tại nhà máy Yueqing",
       "Máng cáp nhựa kỹ thuật độ mềm cao trên AGV/AMR nâng hạ",
-      "Máng cáp và robot công nghiệp trên dây chuyền nhà máy thông minh",
+      "Máng cáp nylon CNWSL — hình ảnh quản lý cáp kỹ thuật số",
     ],
   },
   es: {
@@ -55,9 +55,9 @@ const catalog: Record<Locale, HeroMessages> = {
     prev: "Anterior",
     next: "Siguiente",
     alts: [
-      "Cadena portacables de nailon CNWSL — gestión digital de cables",
+      "Línea de inyección automatizada de CNWSL en nuestra planta de Yueqing",
       "Cadena portacables de plástico técnico de alta flexibilidad en un AGV/AMR elevador",
-      "Cadenas portacables y robots industriales en una línea de fábrica inteligente",
+      "Cadena portacables de nailon CNWSL — gestión digital de cables",
     ],
   },
   it: {
@@ -65,9 +65,9 @@ const catalog: Record<Locale, HeroMessages> = {
     prev: "Precedente",
     next: "Successiva",
     alts: [
-      "Catena portacavi in nylon CNWSL — gestione digitale dei cavi",
+      "Linea di stampaggio a iniezione automatizzata CNWSL nello stabilimento di Yueqing",
       "Catena portacavi in plastica tecnica ad alta flessibilità su AGV/AMR elevatore",
-      "Catene portacavi e robot industriali su una linea di fabbrica intelligente",
+      "Catena portacavi in nylon CNWSL — gestione digitale dei cavi",
     ],
   },
   ru: {
@@ -75,9 +75,9 @@ const catalog: Record<Locale, HeroMessages> = {
     prev: "Предыдущий слайд",
     next: "Следующий слайд",
     alts: [
-      "Нейлоновая кабельная цепь CNWSL — визуализация цифрового управления кабелями",
+      "Автоматизированная линия литья CNWSL на заводе в Юэцине",
       "Гибкая кабельная цепь из инженерного пластика на подъёмном AGV/AMR",
-      "Кабельные цепи и промышленные роботы на линии умного завода",
+      "Нейлоновая кабельная цепь CNWSL — визуализация цифрового управления кабелями",
     ],
   },
 };

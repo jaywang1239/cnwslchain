@@ -520,7 +520,7 @@ const zh: AppMessages = {
       "依托乐清精密模具产业基础，威仕龙坚持核心产品模具自主开发，累计获得国家专利授权十余项，模具储备超过 3000 套；生产端配备 70 余台海天注塑机及自动组装线，可快速响应非标尺寸、防静电/阻燃材质与颜色定制，常规及多数定制需求 1–3 天即可生产发货。公司已通过 IATF 16949:2016 与 ISO 9001:2015 认证，产品经 SGS 等机构检测并符合 RoHS 等法规，服务麦格纳、英纳法、广汽、极氪、中航精机等行业客户。",
     ],
     factoryPhotoAlt:
-      "威仕龙乐清车间实拍：改性尼龙原料库与注塑生产线",
+      "威仕龙乐清工厂自动化注塑产线实拍",
     videoCaption:
       "浙江乐清工厂实拍：自有厂房 17,000 平方米，涵盖注塑、组装与检测环节",
     milestonesTitle: "发展历程",
@@ -1050,7 +1050,7 @@ const en: AppMessages = {
       "Rooted in Yueqing’s mold industry, we develop core molds in-house, hold 10+ national patents and stock more than 3,000 molds. Production runs on 70+ Haitian injection presses with automatic assembly lines—supporting non-standard sizes, anti-static/flame-retardant materials and color options, with most standard and custom orders shipping in 1–3 days. Certified to IATF 16949:2016 and ISO 9001:2015, products are tested via SGS and meet RoHS and related requirements, serving customers such as Magna, Inalfa, GAC, Zeekr and AVIC Precision Machinery.",
     ],
     factoryPhotoAlt:
-      "Inside our Yueqing plant: modified nylon raw material storage and injection molding lines",
+      "Automated injection molding line inside our Yueqing plant",
     videoCaption:
       "Inside our Yueqing plant: 17,000 m² of our own floor space covering molding, assembly and inspection",
     milestonesTitle: "Milestones",
@@ -1526,7 +1526,7 @@ const vi: AppMessages = {
       "Dựa trên nền công nghiệp khuôn Yueqing, chúng tôi tự phát triển khuôn lõi, sở hữu hơn 10 bằng sáng chế quốc gia và hơn 3000 bộ khuôn. Sản xuất với 70+ máy ép Haitian và dây lắp ráp tự động—hỗ trợ kích thước phi tiêu chuẩn, vật liệu chống tĩnh điện/chống cháy và tùy chọn màu, hầu hết đơn tiêu chuẩn và tùy chỉnh giao trong 1–3 ngày. Chứng nhận IATF 16949:2016 và ISO 9001:2015; sản phẩm kiểm tra qua SGS, đạt RoHS, phục vụ khách hàng như Magna, Inalfa, GAC, Zeekr và AVIC Precision Machinery.",
     ],
     factoryPhotoAlt:
-      "Bên trong nhà máy Yueqing: kho nguyên liệu nylon biến tính và dây chuyền ép phun",
+      "Dây chuyền ép phun tự động trong nhà máy Yueqing",
     videoCaption:
       "Thực tế nhà máy Yueqing: 17.000 m² nhà xưởng tự sở hữu, gồm ép phun, lắp ráp và kiểm tra",
     milestonesTitle: "Lịch sử phát triển",
@@ -2005,7 +2005,7 @@ const es: AppMessages = {
       "Con la base industrial de moldes de Yueqing, desarrollamos los moldes clave internamente, contamos con más de 10 patentes nacionales y más de 3000 moldes. La producción opera con más de 70 inyectoras Haitian y líneas de montaje automático—tamaños no estándar, materiales antiestáticos/ignífugos y color, con la mayoría de pedidos estándar y a medida enviados en 1–3 días. Certificados IATF 16949:2016 e ISO 9001:2015; productos ensayados por SGS y conformes a RoHS, al servicio de clientes como Magna, Inalfa, GAC, Zeekr y AVIC Precision Machinery.",
     ],
     factoryPhotoAlt:
-      "Dentro de nuestra planta de Yueqing: almacén de nailon modificado y líneas de inyección",
+      "Línea de inyección automatizada en nuestra planta de Yueqing",
     videoCaption:
       "Dentro de nuestra planta de Yueqing: 17.000 m² propios con inyección, montaje e inspección",
     milestonesTitle: "Hitos",
@@ -2508,7 +2508,7 @@ const it: AppMessages = {
       "Radicati nell'industria degli stampi di Yueqing, sviluppiamo internamente gli stampi core, deteniamo oltre 10 brevetti nazionali e più di 3000 stampi. La produzione opera con oltre 70 presse Haitian e linee di assemblaggio automatico—misure non standard, materiali antistatici/flame-retardant e colori, con la maggior parte degli ordini standard e custom spediti in 1–3 giorni. Certificati IATF 16949:2016 e ISO 9001:2015; prodotti testati da SGS e conformi RoHS, al servizio di clienti come Magna, Inalfa, GAC, Zeekr e AVIC Precision Machinery.",
     ],
     factoryPhotoAlt:
-      "All'interno del nostro stabilimento di Yueqing: magazzino del nylon modificato e linee di stampaggio",
+      "Linea di stampaggio a iniezione automatizzata nel nostro stabilimento di Yueqing",
     videoCaption:
       "Dentro il nostro stabilimento di Yueqing: 17.000 m² di proprietà con stampaggio, assemblaggio e collaudo",
     milestonesTitle: "Tappe",
@@ -3008,7 +3008,7 @@ const ru: AppMessages = {
       "Опираясь на пресс-форменную промышленность Юэцина, мы самостоятельно разрабатываем ключевые пресс-формы, имеем более 10 национальных патентов и свыше 3000 пресс-форм. Производство — на 70+ термопластавтоматах Haitian с автоматическими сборочными линиями: нестандартные размеры, антистатические/огнестойкие материалы и цвет; большинство стандартных и заказных партий отгружается за 1–3 дня. Сертификаты IATF 16949:2016 и ISO 9001:2015; продукция проходит испытания SGS и соответствует RoHS. Среди клиентов — Magna, Inalfa, GAC, Zeekr и AVIC Precision Machinery.",
     ],
     factoryPhotoAlt:
-      "На заводе в Юэцине: склад модифицированного нейлона и линии литья под давлением",
+      "Автоматизированная линия литья под давлением на заводе в Юэцине",
     videoCaption:
       "На нашем заводе в Юэцине: 17 000 м² собственных площадей — литьё, сборка и контроль",
     milestonesTitle: "Вехи",
