@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { localizeHref } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/messages";
+import {
+  FACTORY_ADDRESS_EN,
+  FACTORY_ADDRESS_ZH,
+} from "@/lib/factory-location";
 import { requireZhEnLocale } from "@/lib/zh-only";
 import {
   buildPageSocialMeta,
@@ -69,7 +73,7 @@ const ZH: FactoryCopy = {
   sec1Body:
     "浙江威仕龙塑胶有限公司（前身为温州市威仕龙塑胶有限公司）成立于 2010 年，是一家自主研发生产的拖链制造商，不是贸易商，也不是贴牌代工。模具自己开发、注塑自己做、组装自己做，模具库里常有三千多套模具。",
   facts: [
-    { k: "工厂地址", v: "浙江省温州市乐清市天成街道宁康东路2891号" },
+    { k: "工厂地址", v: FACTORY_ADDRESS_ZH },
     { k: "成立时间", v: "2010 年" },
     { k: "注塑设备", v: "70+ 台海天注塑机" },
     { k: "模具储备", v: "3000+ 套，核心产品模具自主开发" },
@@ -130,7 +134,7 @@ const EN: FactoryCopy = {
   sec1Body:
     "Zhejiang CNWSL Plastics Co., Ltd. (formerly Wenzhou CNWSL Plastics Co., Ltd.) was founded in 2010. It is a cable carrier manufacturer with its own development and production — not a trading company and not an OEM/ODM label. We develop our own moulds, do our own injection moulding and our own assembly, and our mould store typically holds more than 3000 moulds.",
   facts: [
-    { k: "Factory address", v: "No. 2891 Ningkang East Road, Tiancheng Street, Yueqing, Wenzhou, Zhejiang, China" },
+    { k: "Factory address", v: FACTORY_ADDRESS_EN },
     { k: "Founded", v: "2010" },
     { k: "Injection moulding", v: "70+ Haitian injection moulding machines" },
     { k: "Mould inventory", v: "3000+ moulds, with core product moulds developed in-house" },
@@ -297,7 +301,18 @@ export default function FactoryPage() {
             {copy.facts.map((f) => (
               <div key={f.k} className="rounded-lg border border-gray-200 bg-gray-50 px-4 py-3">
                 <dt className="text-xs font-medium text-foreground/50">{f.k}</dt>
-                <dd className="mt-1 text-sm font-medium text-foreground/85">{f.v}</dd>
+                <dd className="mt-1 text-sm font-medium text-foreground/85">
+                  {f.v === FACTORY_ADDRESS_ZH || f.v === FACTORY_ADDRESS_EN ? (
+                    <Link
+                      href={`${localizeHref("/contact", locale)}#factory-location`}
+                      className="text-brand-secondary underline-offset-2 hover:underline"
+                    >
+                      {f.v}
+                    </Link>
+                  ) : (
+                    f.v
+                  )}
+                </dd>
               </div>
             ))}
           </dl>

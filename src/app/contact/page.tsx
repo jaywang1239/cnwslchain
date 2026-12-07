@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import ContactForm from "@/components/ContactForm";
+import FactoryLocation from "@/components/FactoryLocation";
+import { factoryMapLinks } from "@/lib/factory-location";
 import { localizeHref } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/messages";
 import { getRequestLocale } from "@/lib/request-locale";
@@ -59,6 +61,7 @@ export default function ContactPage() {
       email: siteConfig.email,
       telephone: siteConfig.phone,
       url: siteConfig.url,
+      hasMap: factoryMapLinks().google,
       address: {
         "@type": "PostalAddress",
         streetAddress: messages.addressLines.factory,
@@ -121,6 +124,11 @@ export default function ContactPage() {
                 ))}
               </dl>
             </div>
+
+            <FactoryLocation
+              locale={locale}
+              address={messages.addressLines.factory}
+            />
 
             <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
               <div className="relative aspect-[16/10] bg-white">

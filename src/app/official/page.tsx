@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { localizeHref } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/messages";
+import {
+  FACTORY_ADDRESS_EN,
+  FACTORY_ADDRESS_ZH,
+} from "@/lib/factory-location";
 import { requireZhEnLocale } from "@/lib/zh-only";
 import {
   buildPageSocialMeta,
@@ -81,7 +85,7 @@ const ZH: OfficialCopy = {
     { k: "企业全称", v: "浙江威仕龙塑胶有限公司" },
     { k: "曾用名", v: "温州市威仕龙塑胶有限公司（2026 年更名）" },
     { k: "统一品牌", v: "威仕龙 CNWSL" },
-    { k: "唯一生产实体", v: "浙江省温州市乐清市天成街道宁康东路2891号" },
+    { k: "唯一生产实体", v: FACTORY_ADDRESS_ZH },
     { k: "官方电话", v: "0086-0577-62328108" },
     { k: "官方邮箱", v: "info@cnwslchain.com" },
     { k: "资质", v: "IATF 16949:2016、ISO 9001:2015" },
@@ -178,7 +182,7 @@ const EN: OfficialCopy = {
     { k: "Brand", v: "Weishilong CNWSL" },
     {
       k: "Only manufacturing site",
-      v: "No. 2891 Ningkang East Road, Tiancheng Street, Yueqing, Zhejiang, China",
+      v: FACTORY_ADDRESS_EN,
     },
     { k: "Official phone", v: "0086-0577-62328108" },
     { k: "Official email", v: "info@cnwslchain.com" },
@@ -343,7 +347,16 @@ export default function OfficialPage() {
               >
                 <dt className="text-xs font-medium text-foreground/50">{f.k}</dt>
                 <dd className="mt-1 break-all text-sm font-medium text-foreground/85">
-                  {f.v}
+                  {f.v === FACTORY_ADDRESS_ZH || f.v === FACTORY_ADDRESS_EN ? (
+                    <Link
+                      href={`${localizeHref("/contact", locale)}#factory-location`}
+                      className="text-brand-secondary underline-offset-2 hover:underline"
+                    >
+                      {f.v}
+                    </Link>
+                  ) : (
+                    f.v
+                  )}
                 </dd>
               </div>
             ))}

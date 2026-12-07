@@ -81,9 +81,10 @@ const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/downloads": "2026-10-22",
   "/price": "2026-10-16",
   "/cases": "2026-10-16",
-  "/factory": "2026-10-16",
+  "/factory": "2026-12-07",
   "/guides/selection": "2026-10-16",
-  "/official": "2026-10-19",
+  "/official": "2026-12-07",
+  "/contact": "2026-12-07",
   "/privacy": "2026-10-19",
   // 2026-10-30 新建的六个英文应用场景页（仅 en，首次上线即当日日期）。
   "/solutions/cleanroom": "2026-10-30",

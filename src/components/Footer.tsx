@@ -294,7 +294,12 @@ export default function Footer({ locale: localeProp }: { locale?: Locale }) {
             <li>
               {copy.footer.factory}
               {sep}
-              {copy.addressLines.factory}
+              <Link
+                href={`${localizeHref("/contact", locale)}#factory-location`}
+                className="text-white/85 underline decoration-white/30 underline-offset-2 transition-colors hover:text-white"
+              >
+                {copy.addressLines.factory}
+              </Link>
             </li>
             <li>
               {copy.footer.overseas}

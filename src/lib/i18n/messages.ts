@@ -173,6 +173,11 @@ export type AppMessages = {
     formHint: string;
     infoTitle: string;
     factoryPhotoAlt: string;
+    location: {
+      title: string;
+      openWith: string;
+      hint: string;
+    };
     labels: {
       company: string;
       phone: string;
@@ -602,6 +607,12 @@ const zh: AppMessages = {
     formHint: "请填写以下信息，我们会在 1 个工作日内回复。",
     infoTitle: "联系方式",
     factoryPhotoAlt: "威仕龙便携式拖链与工厂产品",
+    location: {
+      title: "工厂位置",
+      openWith: "用常用地图打开导航：",
+      hint:
+        "工厂在浙江乐清，验厂请提前预约；深圳、常州为销售办事处，不安排验厂。",
+    },
     labels: {
       company: "公司名称",
       phone: "联系电话",
@@ -1127,6 +1138,12 @@ const en: AppMessages = {
     formHint: "Please fill in the form below. We reply within 1 business day.",
     infoTitle: "Contact details",
     factoryPhotoAlt: "CNWSL portable cable carriers and factory products",
+    location: {
+      title: "Factory location",
+      openWith: "Open navigation in your map app:",
+      hint:
+        "Our plant is in Yueqing, Zhejiang. Factory visits by appointment only; Shenzhen and Changzhou are sales offices and do not host audits.",
+    },
     labels: {
       company: "Company",
       phone: "Phone",
@@ -1597,6 +1614,12 @@ const vi: AppMessages = {
     formHint: "Vui lòng điền thông tin bên dưới. Chúng tôi phản hồi trong 1 ngày làm việc.",
     infoTitle: "Thông tin liên hệ",
     factoryPhotoAlt: "Xích dẫn cáp di động CNWSL và sản phẩm nhà máy",
+    location: {
+      title: "Vị trí nhà máy",
+      openWith: "Mở chỉ đường bằng ứng dụng bản đồ:",
+      hint:
+        "Nhà máy tại Nhạc Thanh, Chiết Giang; tham quan nhà máy cần hẹn trước. Thâm Quyến và Thường Châu là văn phòng bán hàng, không tiếp đoàn tham quan.",
+    },
     labels: {
       company: "Công ty",
       phone: "Điện thoại",
@@ -2074,6 +2097,12 @@ const es: AppMessages = {
     formHint: "Complete el formulario. Respondemos en 1 día laborable.",
     infoTitle: "Datos de contacto",
     factoryPhotoAlt: "Portacables portátiles CNWSL y productos de fábrica",
+    location: {
+      title: "Ubicación de la fábrica",
+      openWith: "Abrir la ruta en tu aplicación de mapas:",
+      hint:
+        "Nuestra planta está en Yueqing, Zhejiang. Las visitas requieren cita previa; Shenzhen y Changzhou son oficinas comerciales y no reciben auditorías.",
+    },
     labels: {
       company: "Empresa",
       phone: "Teléfono",
@@ -2571,6 +2600,12 @@ const it: AppMessages = {
     formHint: "Compilate il modulo. Rispondiamo entro 1 giorno lavorativo.",
     infoTitle: "Dati di contatto",
     factoryPhotoAlt: "Catene portacavi portatili CNWSL e prodotti dello stabilimento",
+    location: {
+      title: "Posizione dello stabilimento",
+      openWith: "Apri il percorso nella tua app di mappe:",
+      hint:
+        "Lo stabilimento è a Yueqing, Zhejiang. Le visite richiedono appuntamento; Shenzhen e Changzhou sono uffici commerciali e non ospitano audit.",
+    },
     labels: {
       company: "Azienda",
       phone: "Telefono",
@@ -3061,6 +3096,12 @@ const ru: AppMessages = {
     formHint: "Заполните форму ниже. Мы ответим в течение 1 рабочего дня.",
     infoTitle: "Контактные данные",
     factoryPhotoAlt: "Портативные кабельные цепи CNWSL и продукция завода",
+    location: {
+      title: "Расположение завода",
+      openWith: "Открыть маршрут в приложении карт:",
+      hint:
+        "Завод находится в Юэцине, провинция Чжэцзян. Посещение — по предварительной записи; Шэньчжэнь и Чанчжоу — торговые офисы, приём делегаций там не проводится.",
+    },
     labels: {
       company: "Компания",
       phone: "Телефон",
