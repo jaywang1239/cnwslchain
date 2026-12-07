@@ -44,7 +44,7 @@ export function generateMetadata(): Metadata {
       image: {
         url: factoryImage,
         width: 1600,
-        height: 1000,
+        height: 900,
         alt: copy.factoryPhotoAlt,
       },
     }),
