@@ -117,9 +117,9 @@ export default function Home() {
   const copy = messages.homePage;
   const heroCopy = getHeroMessages(locale);
   const heroSlides = [
-    { src: "/images/home/banner-production-line.webp", alt: heroCopy.alts[0] },
+    { src: "/images/home/banner-01-cable-carrier-digital.webp", alt: heroCopy.alts[0] },
     { src: "/images/home/banner-02-agv-amr.webp", alt: heroCopy.alts[1] },
-    { src: "/images/home/banner-01-cable-carrier-digital.webp", alt: heroCopy.alts[2] },
+    { src: "/images/home/banner-03-smart-manufacturing.webp", alt: heroCopy.alts[2] },
   ];
   const productSeries = localizeCategories(locale);
   const marqueeItems = [...productSeries, ...productSeries];
