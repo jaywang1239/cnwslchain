@@ -78,7 +78,7 @@ export function seriesLastModified(seriesId: string): Date {
  */
 const PAGE_LAST_MODIFIED: Record<string, string> = {
   "/": "2026-12-07",
-  "/about": "2026-12-07",
+  "/about": "2026-12-28",
   "/downloads": "2026-10-22",
   "/price": "2026-10-16",
   "/cases": "2026-10-16",
