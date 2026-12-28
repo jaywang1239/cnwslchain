@@ -17,6 +17,7 @@ const CERT_IMAGES = [
   "/images/certs/pulilong-pa6-material-report.webp",
   "/images/certs/cleanroom-high-low-temp-test.webp",
   "/images/certs/cleanroom-fatigue-test.webp",
+  "/images/certs/lvd-compliance-verification.webp",
 ] as const;
 
 export function generateMetadata(): Metadata {

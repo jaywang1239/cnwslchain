@@ -593,6 +593,12 @@ const zh: AppMessages = {
         name: "无尘拖链疲劳试验",
         description: "无尘拖链疲劳寿命检测报告，验证往复运行可靠性。",
       },
+      {
+        name: "LVD 低电压指令符合性验证（GTS）",
+        description:
+          "Global Testing Services（GTS）出具：按 EN 50085-1:2005+A1:2013 测试，依据 2014/35/EU 低电压指令完成符合性验证，覆盖 WSL / WSLJ / WWC / WSLE 系列，有效期至 2031 年 12 月。",
+        href: "/datasheets/lvd-compliance-verification.pdf",
+      },
     ],
   },
   contact: {
@@ -1126,6 +1132,12 @@ const en: AppMessages = {
         name: "Cleanroom fatigue test",
         description: "Fatigue life report verifying reciprocating reliability.",
       },
+      {
+        name: "LVD compliance verification (GTS)",
+        description:
+          "Issued by Global Testing Services (GTS): tested to EN 50085-1:2005+A1:2013 and verified against Directive 2014/35/EU, covering the WSL / WSLJ / WWC / WSLE series, valid until December 2031.",
+        href: "/datasheets/lvd-compliance-verification.pdf",
+      },
     ],
   },
   contact: {
@@ -1601,6 +1613,12 @@ const vi: AppMessages = {
       {
         name: "Thử nghiệm mỏi xích phòng sạch",
         description: "Báo cáo tuổi thọ mỏi xác nhận độ tin cậy chuyển động qua lại.",
+      },
+      {
+        name: "Xác minh tuân thủ chỉ thị LVD (GTS)",
+        description:
+          "Do Global Testing Services (GTS) cấp: thử nghiệm theo EN 50085-1:2005+A1:2013 và xác minh theo Chỉ thị 2014/35/EU, áp dụng cho các dòng WSL / WSLJ / WWC / WSLE, hiệu lực đến tháng 12/2031.",
+        href: "/datasheets/lvd-compliance-verification.pdf",
       },
     ],
   },
@@ -2084,6 +2102,12 @@ const es: AppMessages = {
         name: "Ensayo de fatiga (sala limpia)",
         description:
           "Informe de vida a fatiga que verifica la fiabilidad en movimiento alternativo.",
+      },
+      {
+        name: "Verificación de conformidad con la directiva LVD (GTS)",
+        description:
+          "Emitida por Global Testing Services (GTS): ensayada según EN 50085-1:2005+A1:2013 y verificada conforme a la Directiva 2014/35/EU, cubre las series WSL / WSLJ / WWC / WSLE, válida hasta diciembre de 2031.",
+        href: "/datasheets/lvd-compliance-verification.pdf",
       },
     ],
   },
@@ -2588,6 +2612,12 @@ const it: AppMessages = {
         description:
           "Rapporto di vita a fatica che verifica l'affidabilità nel movimento alternato.",
       },
+      {
+        name: "Verifica di conformità alla direttiva LVD (GTS)",
+        description:
+          "Rilasciata da Global Testing Services (GTS): testata secondo EN 50085-1:2005+A1:2013 e verificata ai sensi della Direttiva 2014/35/EU, copre le serie WSL / WSLJ / WWC / WSLE, valida fino a dicembre 2031.",
+        href: "/datasheets/lvd-compliance-verification.pdf",
+      },
     ],
   },
   contact: {
@@ -3083,6 +3113,12 @@ const ru: AppMessages = {
       {
         name: "Усталостные испытания для чистых помещений",
         description: "Протокол усталостного ресурса, подтверждающий надёжность возвратно-поступательного режима.",
+      },
+      {
+        name: "Подтверждение соответствия директиве LVD (GTS)",
+        description:
+          "Выдано Global Testing Services (GTS): испытано по EN 50085-1:2005+A1:2013 и проверено на соответствие Директиве 2014/35/EU, охватывает серии WSL / WSLJ / WWC / WSLE, действительно до декабря 2031 г.",
+        href: "/datasheets/lvd-compliance-verification.pdf",
       },
     ],
   },
