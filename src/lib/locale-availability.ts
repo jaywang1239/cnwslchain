@@ -56,7 +56,7 @@ const EN_ONLY_TOP_SET = new Set<string>(
 
 function barePath(pathname: string): string {
   const stripped = pathname
-    .replace(/^\/(en|vi|es|it|ru)(?=\/|$)/, "")
+    .replace(/^\/(en|vi|es|it|ru|de)(?=\/|$)/, "")
     .replace(/(.)\/$/, "$1");
   return stripped || "/";
 }
@@ -84,5 +84,5 @@ export function pageAvailableLocales(
 
   if (ZH_EN_SET.has(path)) return ["zh", "en"];
 
-  return ["zh", "en", "vi", "es", "it", "ru"];
+  return ["zh", "en", "vi", "es", "it", "ru", "de"];
 }

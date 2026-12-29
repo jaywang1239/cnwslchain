@@ -175,6 +175,20 @@ const APPLICATIONS: Record<
         "миниатюрные сервоцилиндры",
         "многоосевые модули",
       ],
+      de: [
+        "Dosieranlagen",
+        "Präzisionsschlitten",
+        "motorisierte Positioniertische",
+        "XY-Tische",
+        "Spindelschlitten",
+        "integrierte Module",
+        "Präzisions-Positionierschlitten",
+        "Positioniertische",
+        "Zahnriemenmodule",
+        "Präzisions-Linearschlitten",
+        "Miniatur-Servozylinder",
+        "Mehrachsmodule",
+      ],
     },
     // 内宽 16–30mm：通用小型模组与电动执行元件
     mid: {
@@ -262,6 +276,20 @@ const APPLICATIONS: Record<
         "модули линейного перемещения",
         "многоосевые модули",
       ],
+      de: [
+        "Linearmodule",
+        "Linearaktuator-Module",
+        "KK-Module",
+        "Linearschlitten",
+        "Motorschlitten",
+        "Kugelgewindemodule",
+        "Zahnriemenmodule",
+        "Schlittenmodule",
+        "Servo-Elektrozylinder",
+        "Präzisionsschlitten",
+        "Linearbewegungsmodule",
+        "Mehrachsmodule",
+      ],
     },
     // 内宽 31mm 以上：宽体模组、直驱与重载小模组
     wide: {
@@ -348,6 +376,20 @@ const APPLICATIONS: Record<
         "линейные модули-каретки",
         "каретки с линейным двигателем",
         "прецизионные модули с линейным двигателем",
+      ],
+      de: [
+        "Linearmodule",
+        "Linearmotoren",
+        "Linearmotor-Module",
+        "Mehrachsmodule",
+        "Zahnstangenmodule",
+        "Schwerlastmodule",
+        "Elektrozylinder mit hoher Schubkraft",
+        "Direktantriebsmodule",
+        "Schlittenmodule",
+        "Linearschlitten-Module",
+        "Linearmotor-Schlitten",
+        "Präzisions-Linearmotor-Module",
       ],
     },
   },
@@ -439,6 +481,20 @@ const APPLICATIONS: Record<
         "машины для нанесения покрытий",
         "лазерное оборудование",
       ],
+      de: [
+        "CNC-Schlitten",
+        "Gravier- und Fräsmaschinen",
+        "CNC-Fräsmaschinen",
+        "Diamantdraht-Sägen",
+        "Siliziumblock-Sägen",
+        "Schleif- und Polieranlagen",
+        "CNC-Drehmaschinen",
+        "Siebdruckmaschinen",
+        "Fräsmaschinen",
+        "Hochgeschwindigkeits-Vertikal-Bearbeitungszentren",
+        "Beschichtungsanlagen",
+        "Laserbearbeitungsanlagen",
+      ],
     },
     // 内宽 39–77mm：加工中心与光伏/半导体中段设备
     mid: {
@@ -526,6 +582,20 @@ const APPLICATIONS: Record<
         "фрезерные станки",
         "пятиосевые обрабатывающие центры",
       ],
+      de: [
+        "CNC-Drehmaschinen",
+        "Vertikal-Bearbeitungszentren",
+        "Horizontal-Bearbeitungszentren",
+        "CNC-Schlitten",
+        "Laserbearbeitungsanlagen",
+        "Beschichtungsanlagen",
+        "Reinigungsanlagen",
+        "PVD-Anlagen",
+        "ALD-Anlagen",
+        "Siebdruckmaschinen",
+        "Fräsmaschinen",
+        "5-Achs-Bearbeitungszentren",
+      ],
     },
     // 内宽 78mm 以上：高温炉、锻压与重载压装
     wide: {
@@ -612,6 +682,20 @@ const APPLICATIONS: Record<
         "оборудование осаждения тонких плёнок",
         "моечные машины",
         "машины для нанесения покрытий",
+      ],
+      de: [
+        "Kristallzuchtöfen",
+        "Diffusionsöfen",
+        "PECVD-Anlagen",
+        "LPCVD-Anlagen",
+        "Glühöfen",
+        "Vakuum-Sinteröfen",
+        "Schmiedepressen",
+        "Servopressen",
+        "Graphitschiffchen-Reinigungsmaschinen",
+        "Dünnschichtabscheideanlagen",
+        "Reinigungsmaschinen",
+        "Beschichtungsanlagen",
       ],
     },
   },
@@ -703,6 +787,20 @@ const APPLICATIONS: Record<
         "подъёмные устройства",
         "лёгкие крановые системы KBK",
       ],
+      de: [
+        "Portal-Bearbeitungszentren",
+        "CNC-Portalfräsmaschinen",
+        "Portalfräsmaschinen",
+        "Förderanlagen",
+        "Walzpressen",
+        "Hebezeuge",
+        "Bohr- und Fräsmaschinen",
+        "CNC-Bohr- und Fräsmaschinen",
+        "Portal-Bearbeitungszentren mit festem Querbalken",
+        "Linearführungs-Portal-Bearbeitungszentren",
+        "Hebebühnen",
+        "KBK-Leichtkransysteme",
+      ],
     },
     // 内宽 101–175mm：大型龙门、落地镗铣与干燥/提升设备
     mid: {
@@ -790,6 +888,20 @@ const APPLICATIONS: Record<
         "портальные обрабатывающие центры тяжёлого класса",
         "электрические сервоподъёмники",
       ],
+      de: [
+        "Portal-Bearbeitungszentren",
+        "CNC-Portal-Bearbeitungszentren",
+        "Portal-Bohr- und Fräsmaschinen",
+        "Bohr- und Fräsmaschinen",
+        "Ständer-Bohr- und Fräsmaschinen",
+        "Schaber-Trockner",
+        "Servo-Hebezeuge",
+        "Hebezeuge",
+        "CNC-Portal-Bohr- und Fräsmaschinen",
+        "5-Achs-Portal-Bearbeitungszentren",
+        "Schwerlast-Portal-Bearbeitungszentren",
+        "elektrische Servo-Hebezeuge",
+      ],
     },
     // 内宽 176mm 以上：超重型机床与重载物流
     wide: {
@@ -876,6 +988,20 @@ const APPLICATIONS: Record<
         "оборудование для просеивания",
         "планетарные шаровые мельницы",
         "системы лёгких кранов",
+      ],
+      de: [
+        "Portal-Bearbeitungszentren",
+        "Schwerlast-Portal-Bearbeitungszentren",
+        "CNC-Ständer-Bohr- und Fräsmaschinen",
+        "Schwerlast-AGVs",
+        "autonome Gabelstapler",
+        "Vier-Wege-Shuttles",
+        "automatische Hochregallager",
+        "Magnetschwebe-Förderlinien",
+        "elektromagnetische Vibrationszuführer",
+        "Siebanlagen",
+        "Planeten-Kugelmühlen",
+        "Leichtkransysteme",
       ],
     },
   },
@@ -967,6 +1093,20 @@ const APPLICATIONS: Record<
         "миниатюрные линейные модули",
         "прецизионные линейные модули",
       ],
+      de: [
+        "Linearmodule",
+        "Linearaktuator-Module",
+        "KK-Module",
+        "Linearschlitten",
+        "Motorschlitten",
+        "Servo-Elektrozylinder",
+        "Kugelgewindemodule",
+        "Zahnriemenmodule",
+        "Präzisionsschlitten",
+        "Präzisions-Positionierschlitten",
+        "Miniatur-Linearmodule",
+        "Präzisions-Linearmodule",
+      ],
     },
     // 内宽 46–90mm：直驱模组与光伏组件线
     mid: {
@@ -1053,6 +1193,20 @@ const APPLICATIONS: Record<
         "оборудование точечной сварки",
         "скрайберы",
         "стринтеры для фотоэлектрических модулей",
+      ],
+      de: [
+        "Linearmotoren",
+        "Linearmotor-Module",
+        "Linearschlitten",
+        "Schlittenmodule",
+        "Laminatoren",
+        "PV-Stringer",
+        "Laser-Scribanlagen",
+        "IV-Tester",
+        "EL-Tester",
+        "Punktschweißanlagen",
+        "Scribanlagen",
+        "PV-Modul-Stringer",
       ],
     },
     // 内宽 91mm 以上：宽体直驱与锂电/光伏整线设备
@@ -1141,6 +1295,20 @@ const APPLICATIONS: Record<
         "оборудование формовки и разбраковки",
         "штабелёры",
       ],
+      de: [
+        "Linearmotor-Module",
+        "Schwerlast-Linearmodule",
+        "Portalmodule",
+        "Schlittenmodule",
+        "PV-Modul-Laminatoren",
+        "Rahmenmontageautomaten",
+        "Modul-Rahmenmaschinen",
+        "Wafer-Sortierer",
+        "Zellmontagelinien",
+        "PACK-Sortierlinien",
+        "Formierungs- und Gradierungsanlagen",
+        "Stapelmaschinen",
+      ],
     },
   },
 
@@ -1194,6 +1362,14 @@ const APPLICATIONS: Record<
         "сортировщики пластин",
         "дозаторы",
         "роботы-манипуляторы для пластин",
+      ],
+      de: [
+        "EFEM",
+        "Wafer-Transfersysteme",
+        "Load Ports",
+        "Wafer-Sortierer",
+        "Dosieranlagen",
+        "Wafer-Transferroboter",
       ],
     },
     // 内宽 33–50mm：光刻、刻蚀、薄膜与湿法
@@ -1257,6 +1433,16 @@ const APPLICATIONS: Record<
         "установки магнетронного распыления",
         "машины утонения пластин",
         "оборудование мокрых процессов",
+      ],
+      de: [
+        "Lithografieanlagen",
+        "Coater und Developer",
+        "Ätzanlagen",
+        "Dünnschichtabscheideanlagen",
+        "CMP-Anlagen",
+        "Magnetron-Sputteranlagen",
+        "Wafer-Schleifmaschinen",
+        "Nassprozessanlagen",
       ],
     },
     // 内宽 65mm：注入、扩散、清洗与后道封装
@@ -1327,6 +1513,17 @@ const APPLICATIONS: Record<
         "die bonder",
         "машины для очистки графитовых лодочек",
       ],
+      de: [
+        "Ionenimplanter",
+        "Diffusionsöfen",
+        "Glühöfen",
+        "Reinigungsanlagen",
+        "Packaging-Anlagen",
+        "Bondanlagen",
+        "Die-Bond-Automaten",
+        "Chip-Bestücker",
+        "Graphitschiffchen-Reinigungsmaschinen",
+      ],
     },
   },
 
@@ -1373,6 +1570,14 @@ const APPLICATIONS: Record<
         "лабораторное оборудование",
         "временная прокладка кабеля",
       ],
+      de: [
+        "Manipulatoren",
+        "mobile Arbeitsplätze",
+        "3D-Drucker",
+        "Messe-Demos",
+        "Laborgeräte",
+        "temporäre Verkabelung",
+      ],
     },
     mid: {
       zh: [],
@@ -1381,6 +1586,7 @@ const APPLICATIONS: Record<
       es: [],
       it: [],
       ru: [],
+      de: [],
     },
     wide: {
       zh: [],
@@ -1389,6 +1595,7 @@ const APPLICATIONS: Record<
       es: [],
       it: [],
       ru: [],
+      de: [],
     },
   },
 };
@@ -1401,6 +1608,7 @@ const LEADS: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "Con una altura interior de 5–15 mm, estas series conducen cables y tubos de aire en los ejes de movimiento de equipos compactos: módulos lineales, motores lineales, dosificadoras y correderas de precisión. Seleccione la altura interior según el diámetro del haz de cables y suba una talla cuando el haz se acerque al límite.",
     it: "Con altezza interna 5–15 mm, queste serie guidano cavi e tubi aria sugli assi di movimento di macchine compatte: moduli lineari, motori lineari, dosatrici e slitte di precisione. Scegliere l'altezza interna in base al diametro del fascio cavi e salire di una taglia quando il fascio si avvicina al limite.",
     ru: "При внутренней высоте 5–15 мм эти серии прокладывают кабели и пневмотрубки по осям движения компактного оборудования: линейных модулей, линейных двигателей, дозаторов и прецизионных кареток. Внутреннюю высоту подбирают по диаметру жгута и увеличивают на один типоразмер, когда жгут близок к пределу.",
+    de: "Bei einer Innenhöhe von 5–15 mm führen diese Serien Kabel und Luftleitungen an Bewegungsachsen kompakter Geräte: Linearmodule, Linearmotoren, Dosieranlagen und Präzisionsschlitten. Die Innenhöhe wird nach dem Kabelbündel-Durchmesser gewählt; nähert sich das Bündel dem Grenzwert, eine Größe höher gehen.",
   },
   medium: {
     zh: "内高 18–30mm，对应数控机床、加工中心与光伏半导体产线的中载走线。有切削液、油污的工位优先加强型，行程长时按弯曲半径复核。",
@@ -1409,6 +1617,7 @@ const LEADS: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "Con una altura interior de 18–30 mm, estas series cubren el cableado de carga media en máquinas CNC, centros de mecanizado y líneas fotovoltaicas o de semiconductores. En puestos con refrigerante o niebla de aceite, elija la versión reforzada y revise el radio de curvatura en recorridos largos.",
     it: "Con altezza interna 18–30 mm, queste serie coprono la posa a carico medio su macchine utensili CNC, centri di lavoro e linee fotovoltaiche o per semiconduttori. Nelle stazioni con refrigerante o nebbia d'olio scegliere la versione rinforzata e ricontrollare il raggio di curvatura sulle corse lunghe.",
     ru: "При внутренней высоте 18–30 мм эти серии закрывают прокладку со средней нагрузкой на станках с ЧПУ, обрабатывающих центрах и линиях фотоэлектрики или полупроводников. На участках с СОЖ или масляным туманом выбирают усиленное исполнение и перепроверяют радиус изгиба на длинных ходах.",
+    de: "Bei einer Innenhöhe von 18–30 mm decken diese Serien die Kabelführung mittlerer Last an CNC-Werkzeugmaschinen, Bearbeitungszentren sowie PV- und Halbleiterlinien ab. An Arbeitsplätzen mit Kühlschmierstoff oder Ölnebel die verstärkte Ausführung wählen und bei langen Hüben den Biegeradius erneut prüfen.",
   },
   heavy: {
     zh: "内高 45–80mm，承载大型机床与长行程龙门设备的线缆束。重载工况按实际线缆重量与行程复核，超出常规承载需另行评估。",
@@ -1417,6 +1626,7 @@ const LEADS: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "Con una altura interior de 45–80 mm, estas series soportan los haces de cables de máquinas herramienta grandes y equipos pórtico de recorrido largo. En regímenes de servicio pesado, verifique con el peso real del cable y el recorrido; las cargas fuera del rango estándar requieren una evaluación aparte.",
     it: "Con altezza interna 45–80 mm, queste serie sostengono i fasci di cavi di macchine utensili di grandi dimensioni e attrezzature a portale con corsa lunga. Nei cicli gravosi verificare con il peso reale dei cavi e la corsa; carichi oltre il range standard richiedono una valutazione separata.",
     ru: "При внутренней высоте 45–80 мм эти серии несут кабельные жгуты крупных станков и портального оборудования с длинным ходом. При тяжёлых режимах проверяют по фактическому весу кабеля и ходу; нагрузки выше стандартного диапазона требуют отдельной оценки.",
+    de: "Bei einer Innenhöhe von 45–80 mm tragen diese Serien die Kabelbündel großer Werkzeugmaschinen und langer Portalachsen. Bei Schwerlastzyklen mit tatsächlichem Kabelgewicht und Hub abgleichen; Lasten über dem Standardbereich bedürfen einer gesonderten Bewertung.",
   },
   silent: {
     zh: "内高 18–45mm 的静音结构，用于高速往复工位：直线模组、光伏层压与串焊、锂电装配线。降噪靠链节与限位结构，实际分贝以现场实测为准。",
@@ -1425,6 +1635,7 @@ const LEADS: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "Construcción silenciosa con altura interior de 18–45 mm, para puestos de vaivén a alta velocidad: módulos lineales, laminación y soldadura de cadenas fotovoltaicas, líneas de ensamblaje de baterías de litio. La reducción de ruido proviene del diseño del eslabón y del tope; los decibelios reales dependen de la instalación y deben medirse en obra.",
     it: "Costruzione silenziosa con altezza interna 18–45 mm, per stazioni a moto alterno ad alta velocità: moduli lineari, laminazione e stringatura fotovoltaica, linee di assemblaggio batterie al litio. La riduzione del rumore deriva dal design della maglia e del finecorsa; i decibel reali dipendono dall'installazione e vanno misurati in campo.",
     ru: "Малошумная конструкция при внутренней высоте 18–45 мм для высокоскоростных возвратно-поступательных участков: линейные модули, ламинация и струнная пайка фотоэлементов, линии сборки литиевых батарей. Снижение шума обеспечивается конструкцией звена и упора; фактические децибелы зависят от монтажа и измеряются на месте.",
+    de: "Leise Gelenkkonstruktion mit 18–45 mm Innenhöhe für schnelle Hin- und Herbewegungen: Linearmodule, PV-Laminierung und -Verschaltung, Lithiumbatterie-Montagelinien. Die Geräuschminderung kommt von Glied- und Anschlagkonstruktion; die tatsächlichen Dezibelwerte sind anlagenspezifisch und vor Ort zu messen.",
   },
   cleanroom: {
     zh: "WWC 无尘结构，用于 EFEM、晶圆传输、光刻与刻蚀等洁净室设备，低发尘、低析出。适用的洁净等级按具体型号与安装方式核定。",
@@ -1433,6 +1644,7 @@ const LEADS: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "Construcción limpia WWC para EFEM, manipulación de obleas, litografía y grabado, con baja emisión de partículas y bajo desgasificado. La clase de limpieza aplicable se confirma según el modelo y la instalación.",
     it: "Costruzione cleanroom WWC per EFEM, movimentazione wafer, litografia e incisione, con basse emissioni di particelle e basso degasaggio. La classe di pulizia applicabile si conferma per modello e installazione.",
     ru: "Чистовое исполнение WWC для EFEM, транспортировки пластин, литографии и травления, с низким пылевыделением и низким газовыделением. Применимый класс чистоты подтверждается по конкретной модели и способу монтажа.",
+    de: "WWC-Reinraumbauweise für EFEM, Wafer-Transport, Lithografie und Ätzprozesse – partikelarm und ausgasungsarm. Die anwendbare Reinraumklasse wird je Modell und Einbausituation festgelegt.",
   },
   portable: {
     zh: "轻量化快装结构，用于移动工位、3D 打印、展会演示等需要频繁拆装的场合。",
@@ -1441,6 +1653,7 @@ const LEADS: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "Construcción ligera de montaje rápido para puestos móviles, impresión 3D y demostraciones en feria que se montan y desmontan con frecuencia.",
     it: "Costruzione leggera a montaggio rapido per postazioni mobili, stampa 3D e allestimenti fieristici montati e smontati di frequente.",
     ru: "Лёгкая быстроразъёмная конструкция для мобильных рабочих мест, 3D-печати и выставочных стендов, которые часто собирают и разбирают.",
+    de: "Leichte Schnellverschluss-Bauweise für mobile Arbeitsplätze, 3D-Druck und Messedemos, die häufig auf- und abgebaut werden.",
   },
 };
 
@@ -1600,6 +1813,7 @@ const AXLE_NOUN: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "ejes lineales pequeños",
     it: "assi lineari compatti",
     ru: "малых линейных осях",
+    de: "kleine Linearachsen",
   },
   medium: {
     zh: "机床与加工中心进给轴",
@@ -1608,6 +1822,7 @@ const AXLE_NOUN: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "ejes de avance de máquina herramienta",
     it: "assi di avanzamento delle macchine utensili",
     ru: "осях подачи металлообрабатывающих станков",
+    de: "Vorschubachsen von Werkzeugmaschinen",
   },
   heavy: {
     zh: "重载龙门与搬运轴",
@@ -1616,6 +1831,7 @@ const AXLE_NOUN: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "ejes de pórtico y traslado pesado",
     it: "assi a portale e di trasferimento pesante",
     ru: "тяжелых портальных и транспортных осях",
+    de: "Schwerlast-Portal- und Transportachsen",
   },
   silent: {
     zh: "高速往复运动轴",
@@ -1624,6 +1840,7 @@ const AXLE_NOUN: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "ejes alternativos de alta velocidad",
     it: "assi alternativi ad alta velocità",
     ru: "высокоскоростных возвратно-поступательных осях",
+    de: "schnelle Hin- und Herbewegungsachsen",
   },
   cleanroom: {
     zh: "洁净室晶圆搬运与传输轴",
@@ -1632,6 +1849,7 @@ const AXLE_NOUN: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "ejes de manipulación de obleas en sala limpia",
     it: "assi di movimentazione wafer in camera bianca",
     ru: "осях перемещения пластин в чистых помещениях",
+    de: "Wafer-Handling- und Transportachsen im Reinraum",
   },
   portable: {
     zh: "移动工位与临时布线",
@@ -1640,6 +1858,7 @@ const AXLE_NOUN: Record<ApplicationGroup, Record<Locale, string>> = {
     es: "puestos móviles y cableado temporal",
     it: "postazioni mobili e cablaggio temporaneo",
     ru: "мобильных рабочих местах и временной разводке",
+    de: "mobile Arbeitsplätze und temporäre Verkabelung",
   },
 };
 
@@ -1660,7 +1879,9 @@ function joinList(items: readonly string[], locale: Locale): string {
             ? " e "
             : locale === "vi"
               ? " và "
-              : " и ";
+              : locale === "de"
+                ? " und "
+                : " и ";
   return `${head}${andWord}${items[items.length - 1]}`;
 }
 
@@ -1691,6 +1912,8 @@ export function getApplicationPhrase(
       return `Se usa en ${list}.`;
     case "it":
       return `Impiegato su ${list}.`;
+    case "de":
+      return `Typische Anwendung: ${list}.`;
     default:
       // 俄语不能用「Применяется на + 主格」——设备名是主格，介词后要变前置格。
       // 换成冒号句式，后面直接接主格，语法正确且不用为几十个设备名逐个备变格形。

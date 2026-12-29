@@ -18,6 +18,7 @@ const followLabels = {
   es: "Síganos",
   it: "Seguiteci",
   ru: "Подписывайтесь",
+  de: "Folgen Sie uns",
 } as const;
 
 /**
@@ -39,6 +40,7 @@ const sectionLabels = {
   es: { products: "Productos", resources: "Recursos", allModels: "Todos los modelos →" },
   it: { products: "Prodotti", resources: "Risorse", allModels: "Tutti i modelli →" },
   ru: { products: "Продукция", resources: "Ресурсы", allModels: "Все модели →" },
+  de: { products: "Produkte", resources: "Ressourcen", allModels: "Alle Modelle →" },
 } as const;
 
 /**
@@ -83,6 +85,12 @@ const trustPoints = {
     "Сертификаты IATF 16949 / ISO 9001",
     "Ресурс от ≥40 млн циклов",
     "Складские модели, гарантия 36 месяцев",
+  ],
+  de: [
+    "Eigenes Werk in Yueqing, 70+ Spritzgießmaschinen",
+    "Zertifiziert nach IATF 16949 / ISO 9001",
+    "Schleppketten-Lebensdauer ≥ 40 Mio. Hübe getestet",
+    "Standardmodelle ab Lager, 36 Monate Garantie",
   ],
 } as const;
 

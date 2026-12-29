@@ -99,6 +99,10 @@ export function newsListMetadata(
       : copy.metaDescription,
   );
 
+  // 本语种没有任何可见新闻时（如 de 暂无新闻译文），列表页只是空占位：
+  // 标 noindex、不声明 hreflang，也不进 sitemap，等有译文后自动恢复可索引。
+  const hasNews = getNewsForLocale(locale).length > 0;
+
   return {
     title,
     ...(category
@@ -107,10 +111,11 @@ export function newsListMetadata(
         ? { keywords: copy.keywords.split(",").map((k) => k.trim()).filter(Boolean) }
         : {}),
     description,
+    ...(hasNews ? {} : { robots: { index: false, follow: true } }),
     alternates: {
       canonical: absoluteUrl(path),
       // 分页页不声明 hreflang：各语种可见篇数不同，分页数并不一致。
-      ...(query ? {} : { languages: localeAlternates(basePath).languages }),
+      ...(query || !hasNews ? {} : { languages: localeAlternates(basePath).languages }),
     },
     ...buildPageSocialMeta({ title, description, path, locale }),
   };

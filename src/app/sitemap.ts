@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { getNewsAvailableLocales, isZhEnOnlyPost } from "@/lib/content-i18n";
+import { getNewsAvailableLocales, getPostAvailableLocales } from "@/lib/content-i18n";
 import { EN_LANDING_SLUGS, EN_HUB_SLUG } from "@/lib/en-landing-pages";
 import { getAllNews, getAllNewsSlugs } from "@/lib/news";
 import { getAllPostSlugs, getAllPosts, getPostBySlug } from "@/lib/posts";
@@ -34,15 +34,21 @@ function languageAlternates(
   base: string,
   path: string,
 ): Record<string, string> {
-  return {
-    "zh-CN": localizedUrl(base, path, "zh"),
-    en: localizedUrl(base, path, "en"),
-    vi: localizedUrl(base, path, "vi"),
-    es: localizedUrl(base, path, "es"),
-    it: localizedUrl(base, path, "it"),
-    ru: localizedUrl(base, path, "ru"),
-    "x-default": localizedUrl(base, path, defaultLocale),
-  };
+  return languageAlternatesFor(base, path, locales);
+}
+
+/** 按给定语种列表生成 hreflang（列表页只有部分语种有内容时用）。 */
+function languageAlternatesFor(
+  base: string,
+  path: string,
+  list: readonly Locale[],
+): Record<string, string> {
+  const map: Record<string, string> = {};
+  for (const loc of list) {
+    map[loc === defaultLocale ? "zh-CN" : loc] = localizedUrl(base, path, loc);
+  }
+  map["x-default"] = localizedUrl(base, path, defaultLocale);
+  return map;
 }
 
 /** 中英双语页的 hreflang：只声明 zh-CN + en + x-default。 */
@@ -65,6 +71,8 @@ function entry(
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
     priority: number;
     lastModified?: Date;
+    /** 该 URL 实际存在的语种；缺省为全部语种。 */
+    langs?: readonly Locale[];
   },
 ): MetadataRoute.Sitemap[number] {
   return {
@@ -73,7 +81,7 @@ function entry(
     changeFrequency: options.changeFrequency,
     priority: options.priority,
     alternates: {
-      languages: languageAlternates(base, path),
+      languages: languageAlternatesFor(base, path, options.langs ?? locales),
     },
   };
 }
@@ -166,9 +174,29 @@ function buildSitemap(): MetadataRoute.Sitemap {
     "/official",
   ];
 
-  const staticRoutes: MetadataRoute.Sitemap = staticPaths.flatMap((path) =>
-    locales.map((locale) =>
+  /**
+   * /blog 与 /news* 是内容列表页：某语种没有任何可见文章/新闻时（如 de 暂无正文译文），
+   * 页面只是空占位（noindex），不该进 sitemap，hreflang 也不能声明该语种。
+   */
+  const postLocales = new Set<Locale>();
+  for (const slug of getAllPostSlugs()) {
+    for (const loc of getPostAvailableLocales(slug)) postLocales.add(loc);
+  }
+  const newsLocales = new Set<Locale>();
+  for (const slug of getAllNewsSlugs()) {
+    for (const loc of getNewsAvailableLocales(slug)) newsLocales.add(loc);
+  }
+
+  const staticRoutes: MetadataRoute.Sitemap = staticPaths.flatMap((path) => {
+    const langs: Locale[] =
+      path === "/blog"
+        ? locales.filter((loc) => postLocales.has(loc))
+        : path.startsWith("/news")
+          ? locales.filter((loc) => newsLocales.has(loc))
+          : [...locales];
+    return langs.map((locale) =>
       entry(base, path, locale, {
+        langs,
         changeFrequency:
           path.startsWith("/news") || path === "/blog" || path === "/"
             ? "daily"
@@ -189,8 +217,8 @@ function buildSitemap(): MetadataRoute.Sitemap {
               ? latestPostDate
               : pageLastModified(path),
       }),
-    ),
-  );
+    );
+  });
 
   /** hreflang map 只含 zh-CN + en + x-default（中英双语页用）。 */
   const zhEnLandingRoutes: MetadataRoute.Sitemap = zhEnPaths.flatMap((path) =>
@@ -250,16 +278,27 @@ function buildSitemap(): MetadataRoute.Sitemap {
     const lastModified = post?.publishedAt
       ? new Date(post.publishedAt)
       : SITE_BUILT_AT;
-    // 只有中英完整正文的文章：详情页在 vi/es/it/ru 下 404，
-    // 所以这里也只输出 zh + en，hreflang 不带其余语种。
-    if (isZhEnOnlyPost(slug)) {
-      return (["zh", "en"] as const).map((locale) =>
-        entryZhEn(base, `/blog/${slug}`, locale, {
-          changeFrequency: "weekly",
-          priority: locale === defaultLocale ? 0.6 : 0.5,
-          lastModified,
-        }),
-      );
+    // 按这篇文章实际存在的语种输出（规则唯一来源 content-i18n 的
+    // getPostAvailableLocales）：只有中英正文的 4 篇 → zh+en；
+    // de 暂无正文译文 → 不含 de；其余为全部语种。hreflang 同步只写这些语种。
+    const available = getPostAvailableLocales(slug);
+    if (available.length < locales.length) {
+      const languages: Record<string, string> = {};
+      for (const loc of available) {
+        languages[loc === defaultLocale ? "zh-CN" : loc] = localizedUrl(
+          base,
+          `/blog/${slug}`,
+          loc,
+        );
+      }
+      languages["x-default"] = localizedUrl(base, `/blog/${slug}`, defaultLocale);
+      return available.map((locale) => ({
+        url: localizedUrl(base, `/blog/${slug}`, locale),
+        lastModified,
+        changeFrequency: "weekly" as const,
+        priority: locale === defaultLocale ? 0.6 : 0.5,
+        alternates: { languages },
+      }));
     }
     return withLocales(`/blog/${slug}`, 0.6, lastModified);
   });

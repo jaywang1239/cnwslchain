@@ -258,6 +258,12 @@ const LABELS: Record<Locale, [string, string, string, string]> = {
     "Макс. Ø кабеля",
     "Мин. радиус изгиба",
   ],
+  de: [
+    "Nutzbarer Innenquerschnitt",
+    "Bündelquerschnitt (70 % Füllung)",
+    "Max. Ø Einzelkabel",
+    "Min. Biegeradius",
+  ],
 };
 
 /** 俄语用西里尔单位，其余语种沿用 mm / mm² */
@@ -412,6 +418,17 @@ export function getSpecSizingCopy(
       crossTitle: `Та же внутренняя ширина ${w} ${u.mm} в других сериях`,
       note: `Значения выведены геометрически из внутренней ширины, высоты и радиусов изгиба (пучок при заполнении 70%, диаметр кабеля — 75% внутренней высоты, свободное место — 2 радиуса изгиба). Это ориентир для предварительного подбора, а не данные протокола испытаний; при монтаже сверяйтесь с номинальным радиусом изгиба кабеля и фактическим местом установки.`,
     },
+    de: {
+      title: "Auslegungsdaten: Bündelkapazität und Einbauraum",
+      lead: `Abgeleitet aus Innenbreite ${w} ${u.mm} und Innenhöhe ${h} ${u.mm} dieses Modells – zur ersten Einschätzung, ob das Kabelbündel hineinpasst und wie viel Platz die Biegung braucht.`,
+      seriesRange: `${seriesName} umfasst ${n} Größen mit ${wc} Innenbreiten (${range}). Die Breite ${w} ${u.mm} dieses Modells ist Stufe ${k} von ${wc}: ${narrower} schmalere und ${wider} breitere.`,
+      seriesSingle: `${seriesName} umfasst in diesem Katalog ${n} Größen mit einheitlicher Innenbreite ${range}, unterschieden nach Innenhöhe. Serien gleicher Breite sind unten aufgeführt und direkt vergleichbar.`,
+      seriesOnly: `${seriesName} umfasst derzeit nur ${spec.code} (Innenbreite ${range}). Serien gleicher Breite sind unten aufgeführt und direkt vergleichbar.`,
+      sameSize: (codes) =>
+        `Dieselbe Größe (${w}×${h}) gibt es auch als ${codes} – Zeichnungen vergleichen und dann wählen.`,
+      crossTitle: `Andere Serien mit derselben Innenbreite ${w} ${u.mm}`,
+      note: `Die Werte sind geometrisch aus Innenbreite, Innenhöhe und Biegeradien abgeleitet (Bündel bei 70 % Füllung, Einzelkabel-Ø bei 75 % der Innenhöhe, Freiraum bei 2× Radius). Sie dienen der Vorauswahl und sind keine Prüfberichtsdaten; maßgeblich sind der Nenn-Biegeradius des Kabelherstellers und der tatsächliche Einbauraum.`,
+    },
   };
 
   const text = texts[locale];
@@ -466,6 +483,7 @@ const LABEL_CLEARANCE: Record<Locale, string> = {
   es: "Espacio libre de instalación (2× radio)",
   it: "Spazio libero di installazione (2× raggio)",
   ru: "Свободное место при монтаже (2× радиус)",
+  de: "Einbaufreiraum (2× Biegeradius)",
 };
 
 export interface SpecPropertyValue {

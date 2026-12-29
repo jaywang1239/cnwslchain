@@ -6,7 +6,12 @@ import { localizeMaterial, localizeOpenType } from "@/lib/product-i18n";
 import { getAllPosts } from "@/lib/posts";
 import { getAllNews } from "@/lib/news";
 import { getAllDownloads, localizeDownload } from "@/lib/downloads";
-import { localizePostContent, localizeNewsContent } from "@/lib/content-i18n";
+import {
+  getNewsAvailableLocales,
+  getPostAvailableLocales,
+  localizeNewsContent,
+  localizePostContent,
+} from "@/lib/content-i18n";
 import specsData from "../../data/product-specs.json";
 
 /**
@@ -66,6 +71,7 @@ const TYPE_ALIASES: Record<Locale, string> = {
   es: "portacables cadena portacables",
   it: "catena portacavi",
   ru: "кабельная цепь кабеленесущая цепь",
+  de: "schleppkette schleppketten energiekette energieketten kabelkette nylonkette kunststoffschleppkette",
 };
 
 /** 跨语种通用别名：任何语种站点都能用英文/中文核心词命中 */
@@ -211,8 +217,9 @@ export function buildSearchIndex(locale: Locale): SearchEntry[] {
     });
   }
 
-  // ── 4. 技术文章（仅线上可见篇）──
+  // ── 4. 技术文章（仅线上可见篇；本语种无正文译文的篇目不收录，否则结果链到 404）──
   for (const post of getAllPosts()) {
+    if (!getPostAvailableLocales(post.slug).includes(locale)) continue;
     const localized = localizePostContent(post, locale);
     entries.push({
       id: `post:${post.slug}`,
@@ -233,8 +240,9 @@ export function buildSearchIndex(locale: Locale): SearchEntry[] {
     });
   }
 
-  // ── 5. 新闻展会 ──
+  // ── 5. 新闻展会（同 4：本语种没有译文的条目不收录）──
   for (const item of getAllNews()) {
+    if (!getNewsAvailableLocales(item.slug).includes(locale)) continue;
     const localized = localizeNewsContent(item, locale);
     const hasTranslation = localized.title && localized.title !== item.slug;
     entries.push({

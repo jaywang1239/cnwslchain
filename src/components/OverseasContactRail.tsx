@@ -58,6 +58,15 @@ const labels = {
     qrAlt: "QR-код WeChat CNWSL",
     contact: "Контакты",
   },
+  de: {
+    wechat: "WeChat",
+    whatsapp: "WhatsApp",
+    email: "E-Mail",
+    scan: "Scannen, um in WeChat hinzuzufügen",
+    aria: "Kontakt-Schnellzugriff",
+    qrAlt: "WeChat-QR-Code von CNWSL",
+    contact: "Kontakt",
+  },
 } as const;
 
 export default function OverseasContactRail({ locale: localeProp }: { locale?: Locale }) {

@@ -26,8 +26,9 @@ export default function FactoryLocation({
 
   const maps = [
     { key: "google" as const, label: "Google Maps" },
-    { key: "amap" as const, label: "高德地图" },
-    { key: "baidu" as const, label: "百度地图" },
+    // Amap / Baidu 是品牌名：中文界面用中文名，其余语种用拉丁写法，避免德语等页面残留中文。
+    { key: "amap" as const, label: locale === "zh" ? "高德地图" : "Amap" },
+    { key: "baidu" as const, label: locale === "zh" ? "百度地图" : "Baidu Maps" },
   ];
 
   return (

@@ -64,10 +64,10 @@ export function absoluteUrl(path: string): string {
 
 export function localeAlternates(path: string) {
   const bare = path
-    .replace(/^\/(en|vi|es|it|ru)(?=\/|$)/, "")
+    .replace(/^\/(en|vi|es|it|ru|de)(?=\/|$)/, "")
     .replace(/\/$/, "") || "/";
 
-  const hrefFor = (locale: "zh" | "en" | "vi" | "es" | "it" | "ru") => {
+  const hrefFor = (locale: "zh" | "en" | "vi" | "es" | "it" | "ru" | "de") => {
     if (locale === "zh") return bare;
     return bare === "/" ? `/${locale}` : `/${locale}${bare}`;
   };
@@ -82,6 +82,7 @@ export function localeAlternates(path: string) {
       es: absoluteUrl(hrefFor("es")),
       it: absoluteUrl(hrefFor("it")),
       ru: absoluteUrl(hrefFor("ru")),
+      de: absoluteUrl(hrefFor("de")),
       "x-default": absoluteUrl(hrefFor("zh")),
     },
   };
@@ -97,7 +98,7 @@ export function localeAlternates(path: string) {
  */
 export function localeAlternatesZhEn(path: string) {
   const bare = path
-    .replace(/^\/(en|vi|es|it|ru)(?=\/|$)/, "")
+    .replace(/^\/(en|vi|es|it|ru|de)(?=\/|$)/, "")
     .replace(/\/$/, "") || "/";
   const hrefFor = (locale: "zh" | "en") =>
     locale === "zh" ? bare : bare === "/" ? `/${locale}` : `/${locale}${bare}`;
@@ -113,7 +114,7 @@ export function localeAlternatesZhEn(path: string) {
 }
 
 /** 语种输出顺序，zh 永远第一（hreflang 顺序稳定，便于 diff 与人工核对）。 */
-const HREFLANG_ORDER = ["zh", "en", "vi", "es", "it", "ru"] as const;
+const HREFLANG_ORDER = ["zh", "en", "vi", "es", "it", "ru", "de"] as const;
 
 /**
  * 按「这一页实际有哪几个语种」生成 hreflang。
@@ -128,7 +129,7 @@ const HREFLANG_ORDER = ["zh", "en", "vi", "es", "it", "ru"] as const;
  */
 export function localeAlternatesFor(path: string, available: readonly string[]) {
   const bare = path
-    .replace(/^\/(en|vi|es|it|ru)(?=\/|$)/, "")
+    .replace(/^\/(en|vi|es|it|ru|de)(?=\/|$)/, "")
     .replace(/\/$/, "") || "/";
 
   const hrefFor = (locale: string) => {

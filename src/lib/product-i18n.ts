@@ -11,6 +11,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Sala limpia",
     it: "Cleanroom",
     ru: "Для чистых помещений",
+    de: "Reinraum",
   },
   桥式: {
     en: "Bridge-type",
@@ -18,6 +19,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Tipo puente",
     it: "Tipo ponte",
     ru: "Мостового типа",
+    de: "Brückenbauweise",
   },
   静音: {
     en: "Silent",
@@ -25,6 +27,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Silencioso",
     it: "Silenzioso",
     ru: "Бесшумная",
+    de: "Leise",
   },
   全封闭: {
     en: "Fully enclosed",
@@ -32,6 +35,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Totalmente cerrado",
     it: "Completamente chiuso",
     ru: "Полностью закрытая",
+    de: "Vollständig geschlossen",
   },
   开放式: {
     en: "Open",
@@ -39,6 +43,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Abierto",
     it: "Aperto",
     ru: "Открытая",
+    de: "Offen",
   },
   半封闭: {
     en: "Semi-enclosed",
@@ -46,6 +51,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Semicerrado",
     it: "Semicchiuso",
     ru: "Полузакрытая",
+    de: "Halb geschlossen",
   },
   便携式: {
     en: "Portable",
@@ -53,6 +59,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Portátil",
     it: "Portatile",
     ru: "Портативная",
+    de: "Tragbar",
   },
   // 便携式（WSLE / WSLZ）开合方式：画册分「方便型」（横杆可打开）与「微型」（一体式）两类，
   // 方便型再按横杆打开方向分 WSLE（外开）/ WSLZ（内开）两个产品代码。
@@ -64,6 +71,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Apertura rápida",
     it: "Apertura rapida",
     ru: "Быстрооткрываемая",
+    de: "Schnellöffnend",
   },
   方便型外开: {
     en: "Snap-open, outer opening",
@@ -71,6 +79,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Apertura rápida, exterior",
     it: "Apertura rapida, esterna",
     ru: "Быстрооткрываемая, наружная",
+    de: "Schnellöffnend, außen öffnend",
   },
   方便型内开: {
     en: "Snap-open, inner opening",
@@ -78,6 +87,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Apertura rápida, interior",
     it: "Apertura rapida, interna",
     ru: "Быстрооткрываемая, внутренняя",
+    de: "Schnellöffnend, innen öffnend",
   },
   一体式: {
     en: "One-piece",
@@ -85,6 +95,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Monobloque",
     it: "Monoblocco",
     ru: "Цельная",
+    de: "Einteilig",
   },
   微型: {
     en: "Miniature",
@@ -92,6 +103,7 @@ const OPEN_TYPE: Record<string, Record<NonZh, string>> = {
     es: "Miniatura",
     it: "Miniatura",
     ru: "Миниатюрная",
+    de: "Miniatur",
   },
 };
 
@@ -102,6 +114,7 @@ const MATERIAL_SUFFIX: Record<string, Record<NonZh, string>> = {
     es: "nailon reforzado",
     it: "nylon rinforzato",
     ru: "армированный нейлон",
+    de: "verstärktes Nylon",
   },
   低发尘: {
     en: "low-particle",
@@ -109,6 +122,7 @@ const MATERIAL_SUFFIX: Record<string, Record<NonZh, string>> = {
     es: "baja emisión de partículas",
     it: "bassa emissione di particelle",
     ru: "с низким пылеобразованием",
+    de: "partikelarm",
   },
 };
 
@@ -119,6 +133,7 @@ const SERIES_CODE: Record<string, Record<NonZh, string>> = {
     es: "Portátil",
     it: "Portatile",
     ru: "Портативная",
+    de: "Tragbar",
   },
   方便型: {
     en: "Snap-open",
@@ -126,6 +141,7 @@ const SERIES_CODE: Record<string, Record<NonZh, string>> = {
     es: "Apertura rápida",
     it: "Apertura rapida",
     ru: "Быстрооткрываемая",
+    de: "Schnellöffnend",
   },
   微型: {
     en: "Miniature",
@@ -133,6 +149,7 @@ const SERIES_CODE: Record<string, Record<NonZh, string>> = {
     es: "Miniatura",
     it: "Miniatura",
     ru: "Миниатюрная",
+    de: "Miniatur",
   },
 };
 
@@ -267,6 +284,31 @@ const INTRO_PHRASES: Record<NonZh, Array<[RegExp | string, string]>> = {
     [/、/g, ", "],
     [/。/g, ". "],
   ],
+  de: [
+    [/静音(\d+)系列为威仕龙静音拖链/g, "Die Leise-Serie $1 ist eine leise Schleppkette von CNWSL"],
+    [/(\d+)系列为威仕龙桥式拖链/g, "Die Serie $1 ist eine Brücken-Schleppkette von CNWSL"],
+    [/(WWC\d+)为威仕龙无尘拖链/g, "$1 ist eine Reinraum-Schleppkette von CNWSL"],
+    [/为威仕龙桥式拖链/g, "ist eine Brücken-Schleppkette von CNWSL"],
+    [/为威仕龙无尘拖链/g, "ist eine Reinraum-Schleppkette von CNWSL"],
+    [/为威仕龙静音拖链/g, "ist eine leise Schleppkette von CNWSL"],
+    [/为威仕龙便携式拖链/g, "ist eine tragbare Schleppkette von CNWSL"],
+    [/内高/g, "Innenhöhe"],
+    [/内宽/g, "Innenbreite"],
+    [/覆盖/g, "umfasst"],
+    [/可选弯曲半径/g, "Verfügbare Biegeradien"],
+    [/威仕龙/g, "CNWSL"],
+    [/拖链/g, "Schleppkette"],
+    [/横杆沿外侧打开/g, "öffnen die Querstege nach außen"],
+    [/沿内侧打开/g, "öffnen nach innen"],
+    [/一体式设计/g, "einteilige Bauform"],
+    [/横杆不可打开/g, "nicht öffnende Querstege"],
+    [/节距/g, "Teilung"],
+    [/节\/米/g, "Glieder/m"],
+    [/，/g, ", "],
+    [/；/g, "; "],
+    [/、/g, ", "],
+    [/。/g, ". "],
+  ],
 };
 
 const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
@@ -276,6 +318,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Eslabón partido para portacables",
     it: "Maglia a spezzoni per catena portacavi",
     ru: "Разъёмное звено кабельной цепи",
+    de: "Geteiltes Kettenglied einer Schleppkette",
   },
   "209-chain-link-30zt": {
     en: "Cable carrier link (30ZT)",
@@ -283,6 +326,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Eslabón de portacables (30ZT)",
     it: "Maglia di catena portacavi (30ZT)",
     ru: "Звено кабельной цепи (30ZT)",
+    de: "Kettenglied einer Schleppkette (30ZT)",
   },
   "226-crossbar": {
     en: "Cable carrier crossbar",
@@ -290,6 +334,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Travesaño de portacables",
     it: "Traversa di catena portacavi",
     ru: "Поперечина кабельной цепи",
+    de: "Quersteg einer Schleppkette",
   },
   "316-new-chain": {
     en: "A new cable carrier",
@@ -297,6 +342,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Un nuevo portacables",
     it: "Una nuova catena portacavi",
     ru: "Новая кабельная цепь",
+    de: "Neue Schleppkette",
   },
   "318-beam-1": {
     en: "Cable carrier beam (I)",
@@ -304,6 +350,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Viga de portacables (I)",
     it: "Trave di catena portacavi (I)",
     ru: "Балка кабельной цепи (I)",
+    de: "Querträger einer Schleppkette (I)",
   },
   "319-beam-2": {
     en: "Cable carrier beam (II)",
@@ -311,6 +358,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Viga de portacables (II)",
     it: "Trave di catena portacavi (II)",
     ru: "Балка кабельной цепи (II)",
+    de: "Querträger einer Schleppkette (II)",
   },
   "320-cover-plate": {
     en: "Cable carrier cover plate",
@@ -318,6 +366,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Placa de cierre de portacables",
     it: "Piastra di chiusura per catena portacavi",
     ru: "Крышка кабельной цепи",
+    de: "Abdeckplatte einer Schleppkette",
   },
   "415-chain-plate": {
     en: "A cable carrier side plate",
@@ -325,6 +374,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Una placa lateral de portacables",
     it: "Una piastra laterale di catena portacavi",
     ru: "Боковая пластина кабельной цепи",
+    de: "Seitenlasche einer Schleppkette",
   },
   "416-chain-link": {
     en: "A cable carrier link",
@@ -332,6 +382,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Un eslabón de portacables",
     it: "Una maglia di catena portacavi",
     ru: "Звено кабельной цепи",
+    de: "Kettenglied einer Schleppkette",
   },
   "418-chain-18": {
     en: "Cable carrier (18)",
@@ -339,6 +390,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Portacables (18)",
     it: "Catena portacavi (18)",
     ru: "Кабельная цепь (18)",
+    de: "Schleppkette (18)",
   },
   "441-new-chain": {
     en: "A new cable carrier structure",
@@ -346,6 +398,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Una nueva estructura de portacables",
     it: "Una nuova struttura di catena portacavi",
     ru: "Новая конструкция кабельной цепи",
+    de: "Neue Schleppketten-Konstruktion",
   },
   "63-dustproof-chain": {
     en: "A dust-proof cable carrier",
@@ -353,6 +406,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Un portacables antipolvo",
     it: "Una catena portacavi antipolvere",
     ru: "Пылезащитная кабельная цепь",
+    de: "Staubgeschützte Schleppkette",
   },
   "65-divider-clip": {
     en: "Cable divider clip",
@@ -360,6 +414,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Clip separador de cables",
     it: "Clip divisore cavi",
     ru: "Разделитель кабелей",
+    de: "Kabel-Trennsteg",
   },
   "66-cleanroom-chain": {
     en: "Cleanroom cable carrier",
@@ -367,6 +422,7 @@ const PATENT_TITLES: Record<string, Record<NonZh, string>> = {
     es: "Portacables de sala limpia",
     it: "Catena portacavi cleanroom",
     ru: "Кабельная цепь для чистых помещений",
+    de: "Reinraum-Schleppkette",
   },
 };
 
@@ -377,6 +433,7 @@ const QR_ALT: Record<Locale, string> = {
   es: "Código QR del mini programa de selección WeChat de CNWSL",
   it: "Codice QR del mini programma di selezione WeChat CNWSL",
   ru: "QR-код мини-программы подбора WeChat CNWSL",
+  de: "WeChat-Mini-Programm-Code zur Auswahl bei CNWSL",
 };
 
 const GALLERY_ARIA: Record<Locale, (name: string, index: number) => string> = {
@@ -386,6 +443,7 @@ const GALLERY_ARIA: Record<Locale, (name: string, index: number) => string> = {
   es: (name, index) => `Ver imagen ${index} de ${name}`,
   it: (name, index) => `Visualizza immagine ${index} di ${name}`,
   ru: (name, index) => `Просмотреть изображение ${index} ${name}`,
+  de: (name, index) => `Bild ${index} von ${name} ansehen`,
 };
 
 const HERO_VIDEO: Record<
@@ -426,6 +484,12 @@ const HERO_VIDEO: Record<
     name: "Демонстрация кабельной цепи CNWSL для чистых помещений",
     description:
       "Кабельные цепи CNWSL для чистых помещений работают в возвратно-поступательном режиме в чистых средах с низким пылеобразованием и низким шумом, подходят для полупроводников, LCD и фармацевтических чистых помещений.",
+    brand: "CNWSL",
+  },
+  de: {
+    name: "CNWSL Reinraum-Schleppkette im Betrieb",
+    description:
+      "Reinraum-Schleppketten von CNWSL laufen im Reinraum im Hin- und Herbetrieb – partikelarm und leise, geeignet für Halbleiter-, LCD- und Pharmareinräume.",
     brand: "CNWSL",
   },
 };
@@ -490,6 +554,7 @@ function localizeIntro(intro: string, locale: Locale, seriesId?: string): string
       es: `Serie de portacables ${openHint} CNWSL ${seriesId ?? ""}.`.trim(),
       it: `Serie di catene portacavi ${openHint} CNWSL ${seriesId ?? ""}.`.trim(),
       ru: `Серия кабельных цепей ${openHint} CNWSL ${seriesId ?? ""}.`.trim(),
+      de: `Schleppkette von CNWSL, ${seriesId ?? "Serie"} (${openHint}-Ausführung).`,
     };
     return templates[locale];
   }
@@ -520,6 +585,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "CNWSL",
     it: "CNWSL",
     ru: "CNWSL",
+    de: "CNWSL",
   },
   系列产品图: {
     en: "series product photo",
@@ -527,6 +593,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "foto de la serie",
     it: "foto della serie",
     ru: "фото серии",
+    de: "Serienproduktbild",
   },
   纯白底洁净室电缆拖链: {
     en: "cleanroom cable carrier on white background",
@@ -534,6 +601,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "portacables cleanroom sobre fondo blanco",
     it: "catena portacavi cleanroom su fondo bianco",
     ru: "кабельная цепь для чистых помещений на белом фоне",
+    de: "Reinraum-Schleppkette auf weißem Hintergrund",
   },
   纯白底电缆拖链: {
     en: "cable carrier on white background",
@@ -541,6 +609,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "portacables sobre fondo blanco",
     it: "catena portacavi su fondo bianco",
     ru: "кабельная цепь на белом фоне",
+    de: "Schleppkette auf weißem Hintergrund",
   },
   无尘拖链: {
     en: "cleanroom cable carrier",
@@ -548,6 +617,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "portacables cleanroom",
     it: "catena portacavi cleanroom",
     ru: "кабельная цепь для чистых помещений",
+    de: "Reinraum-Schleppkette",
   },
   微型拖链: {
     en: "micro cable carrier",
@@ -555,6 +625,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "portacables micro",
     it: "catena portacavi micro",
     ru: "микрокабельная цепь",
+    de: "Miniatur-Schleppkette",
   },
   中型拖链: {
     en: "medium cable carrier",
@@ -562,6 +633,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "portacables mediano",
     it: "catena portacavi media",
     ru: "кабельная цепь среднего размера",
+    de: "mittlere Schleppkette",
   },
   承重拖链: {
     en: "heavy-duty cable carrier",
@@ -569,6 +641,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "portacables de gran carga",
     it: "catena portacavi per carichi pesanti",
     ru: "усиленная кабельная цепь",
+    de: "Schwerlast-Schleppkette",
   },
   静音拖链: {
     en: "silent cable carrier",
@@ -576,6 +649,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "portacables silencioso",
     it: "catena portacavi silenziosa",
     ru: "бесшумная кабельная цепь",
+    de: "leise Schleppkette",
   },
   便携式拖链: {
     en: "portable cable carrier",
@@ -583,6 +657,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "portacables portátil",
     it: "catena portacavi portatile",
     ru: "портативная кабельная цепь",
+    de: "tragbare Schleppkette",
   },
   系列: {
     en: "series",
@@ -590,6 +665,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "serie",
     it: "serie",
     ru: "серия",
+    de: "Serie",
   },
   主图: {
     en: "main view",
@@ -597,6 +673,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "vista principal",
     it: "vista principale",
     ru: "основной вид",
+    de: "Hauptansicht",
   },
   侧面: {
     en: "side view",
@@ -604,6 +681,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "vista lateral",
     it: "vista laterale",
     ru: "вид сбоку",
+    de: "Seitenansicht",
   },
   细节: {
     en: "detail",
@@ -611,6 +689,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "detalle",
     it: "dettaglio",
     ru: "деталь",
+    de: "Detail",
   },
   产品图: {
     en: "product photo",
@@ -618,6 +697,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "foto del producto",
     it: "foto prodotto",
     ru: "фото изделия",
+    de: "Produktbild",
   },
   实物图: {
     en: "product photo",
@@ -625,6 +705,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "foto real",
     it: "foto reale",
     ru: "реальное фото",
+    de: "Produktfoto",
   },
   俯视: {
     en: "top view",
@@ -632,6 +713,7 @@ const IMAGE_ALT_PARTS: Record<string, Record<NonZh, string>> = {
     es: "vista superior",
     it: "vista dall'alto",
     ru: "вид сверху",
+    de: "Draufsicht",
   },
 };
 
@@ -726,6 +808,7 @@ export function localizeSpecSeoDescription(
     es: `${spec.code}, ${categoryName} ${seriesName}, portacables ${openType}, altura interior ${spec.innerHeight} mm / ancho interior ${spec.innerWidth} mm, ${material}.`,
     it: `${spec.code}, ${categoryName} ${seriesName}, catena portacavi ${openType}, altezza interna ${spec.innerHeight} mm / larghezza interna ${spec.innerWidth} mm, ${material}.`,
     ru: `${spec.code}, ${categoryName} ${seriesName}, кабельная цепь ${openType}, внутренняя высота ${spec.innerHeight} мм / внутренняя ширина ${spec.innerWidth} мм, ${material}.`,
+    de: `${spec.code}, ${categoryName} ${seriesName}, ${openType}-Schleppkette, Innenhöhe ${spec.innerHeight} mm / Innenbreite ${spec.innerWidth} mm, ${material}.`,
   };
   return templates[locale];
 }

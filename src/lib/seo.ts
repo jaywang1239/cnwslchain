@@ -148,7 +148,7 @@ export function buildOrganizationJsonLd(locale: Locale) {
         telephone: siteConfig.phone,
         contactType: "sales",
         email: siteConfig.email,
-        availableLanguage: ["zh", "en", "vi", "es", "it", "ru"],
+        availableLanguage: ["zh", "en", "vi", "es", "it", "ru", "de"],
       },
     ],
     sameAs: [

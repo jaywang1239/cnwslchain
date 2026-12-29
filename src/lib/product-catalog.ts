@@ -354,6 +354,8 @@ export function getSpecDisplayTitle(
       return `${spec.code} ${seriesLabel}catena portacavi ${openType}, altezza interna ${spec.innerHeight} mm, larghezza interna ${spec.innerWidth} mm`;
     case "ru":
       return `${spec.code} ${seriesLabel}кабельная цепь ${openType}, внутренняя высота ${spec.innerHeight} мм, внутренняя ширина ${spec.innerWidth} мм`;
+    case "de":
+      return `${spec.code} ${seriesLabel}${openType}-Schleppkette, Innenhöhe ${spec.innerHeight} mm, Innenbreite ${spec.innerWidth} mm`;
     default:
       return `${spec.code} ${seriesLabel}${openType}拖链 内高${spec.innerHeight}mm 内宽${spec.innerWidth}mm`;
   }
@@ -378,6 +380,8 @@ export function getDefaultSpecSummary(
       return `${spec.code} è una catena portacavi CNWSL della serie ${categoryName} ${seriesName}, con altezza interna ${spec.innerHeight} mm, larghezza interna ${spec.innerWidth} mm, materiale ${material} e raggi di curvatura ${radii}.`;
     case "ru":
       return `${spec.code} — кабельная цепь CNWSL серии ${categoryName} ${seriesName} с внутренней высотой ${spec.innerHeight} мм, внутренней шириной ${spec.innerWidth} мм, материалом ${material} и радиусами изгиба ${radii}.`;
+    case "de":
+      return `${spec.code} – Schleppkette von CNWSL, ${categoryName} ${seriesName}, Innenhöhe ${spec.innerHeight} mm, Innenbreite ${spec.innerWidth} mm, Werkstoff ${material}, Biegeradien ${radii}.`;
     default:
       return `${spec.code} 属于威仕龙 ${categoryName} ${seriesName}，内高 ${spec.innerHeight}mm、内宽 ${spec.innerWidth}mm，材质 ${material}，可选弯曲半径 ${radii}。`;
   }
@@ -442,6 +446,14 @@ function buildSpecFeatureLines(
         `Радиусы изгиба ${radii}`,
         `Материал ${material}`,
         `Совместимый соединитель ${spec.connector}`,
+      ];
+    case "de":
+      return [
+        `${openType}-Bauform für den Schutz industrieller Kabel`,
+        `Innenhöhe ${spec.innerHeight} mm / Innenbreite ${spec.innerWidth} mm`,
+        `Biegeradien ${radii}`,
+        `Werkstoff ${material}`,
+        `Passender Anschluss ${spec.connector}`,
       ];
     default:
       return [

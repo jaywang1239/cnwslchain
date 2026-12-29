@@ -1508,7 +1508,7 @@ const postsBySlug: Record<string, Partial<Record<ContentLocale, LocalizedPostFie
   },
 };
 
-const newsBySlug: Record<string, Record<ContentLocale, LocalizedNewsFields>> = {
+const newsBySlug: Record<string, Partial<Record<ContentLocale, LocalizedNewsFields>>> = {
   "fraunhofer-ipa-iso-class-1-cleanroom-certificate": {
     en: {
       title: "ISO Class 1: WWC28 certified by Fraunhofer IPA",
@@ -1854,6 +1854,23 @@ export function isZhEnOnlyPost(slug: string): boolean {
 /** 供博客列表分页与 sitemap 过滤用（非中英语种下应整篇隐藏）。 */
 export function getZhEnOnlyPostSlugs(): string[] {
   return Array.from(ZH_EN_ONLY_POSTS);
+}
+
+/**
+ * 这篇文章实际存在哪些语种（2026-12-29 加，随德语站上线）。
+ *
+ * 德语（de）目前没有正文译文：de 不在返回值里 → 博客列表隐藏该篇、详情页 404、
+ * sitemap 与 hreflang 只输出真实存在的语种。避免出现「英文正文 + lang=de」的
+ * 语言不一致页（与新闻的 getNewsAvailableLocales 同一思路）。
+ * 补齐某篇的德语译文后（postsBySlug[slug].de 有值），列表 / 详情 / sitemap 自动放开。
+ */
+export function getPostAvailableLocales(slug: string): Locale[] {
+  if (isZhEnOnlyPost(slug)) return ["zh", "en"];
+  const entry = postsBySlug[slug];
+  const translated = entry
+    ? (Object.keys(entry) as ContentLocale[]).filter((key) => Boolean(entry[key]))
+    : [];
+  return Array.from(new Set<Locale>(["zh", "en", ...translated]));
 }
 
 export function localizePostContent<

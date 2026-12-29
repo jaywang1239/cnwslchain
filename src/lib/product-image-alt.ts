@@ -34,6 +34,15 @@ const OPEN_TYPE_EN: Record<string, string> = {
   敞开式: "open-type",
 };
 
+const OPEN_TYPE_DE: Record<string, string> = {
+  桥式: "Brückentyp",
+  静音: "geräuscharm",
+  无尘: "Reinraum",
+  全封闭: "voll gekapselt",
+  半封闭: "halb gekapselt",
+  敞开式: "offen",
+};
+
 function imageKind(alt: string | undefined): ImageKind {
   const a = alt ?? "";
   if (a.includes("侧面")) return "side";
@@ -72,6 +81,28 @@ export function buildSpecImageAlt(
         return `${code} 拖链 在设备上的应用实拍`;
       default:
         return `${code} 拖链 产品图`;
+    }
+  }
+
+  const openDe = OPEN_TYPE_DE[spec.openType] ?? "Kunststoff";
+  if (locale === "de") {
+    switch (kind) {
+      case "main":
+        return index <= 1
+          ? `${code} Schleppkette (${openDe}), Innenhöhe ${h} mm, Innenbreite ${w} mm, Hauptansicht`
+          : `${code} Schleppkette auf einer Maschinenachse montiert`;
+      case "side":
+        return `${code} Schleppkette, Seitenansicht mit Biegeradius`;
+      case "detail":
+        return `${code} Schleppkette, Kettenglieder und Anschlag im Detail`;
+      case "structure":
+        return `${code} Schleppkette, Querschnitt und Innenraum`;
+      case "install":
+        return `${code} Schleppkette, Montage und Befestigung`;
+      case "application":
+        return `${code} Schleppkette im Einsatz an einer Maschine`;
+      default:
+        return `${code} Schleppkette, Produktfoto`;
     }
   }
 

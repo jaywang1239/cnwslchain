@@ -80,6 +80,16 @@ const catalog: Record<Locale, HeroMessages> = {
       "Кабельные цепи и промышленные роботы на линии умного завода",
     ],
   },
+  de: {
+    label: "Startseiten-Highlights",
+    prev: "Vorheriges Bild",
+    next: "Nächstes Bild",
+    alts: [
+      "CNWSL Nylon-Schleppkette — schematische Darstellung der digitalen Kabelführung",
+      "Hochflexible Schleppkette aus technischem Kunststoff auf einem Hub-AGV/AMR",
+      "Schleppketten und Industrieroboter an einer Smart-Factory-Linie",
+    ],
+  },
 };
 
 export function getHeroMessages(locale: Locale): HeroMessages {

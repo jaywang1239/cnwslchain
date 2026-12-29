@@ -9,9 +9,9 @@ import {
   hasFeaturedImage,
   isDevEnvironment,
 } from "@/lib/posts";
-import { localizePostContent, isZhEnOnlyPost } from "@/lib/content-i18n";
+import { localizePostContent, getPostAvailableLocales } from "@/lib/content-i18n";
 import { BlogBody } from "@/lib/blog-markdown";
-import { localizeHref, localeHtmlLang } from "@/lib/i18n";
+import { localizeHref, localeHtmlLang, type Locale } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/messages";
 import { getRequestLocale } from "@/lib/request-locale";
 import {
@@ -20,16 +20,20 @@ import {
   seoDescription,
   seoTitle,
 } from "@/lib/seo";
-import { absoluteUrl, localeAlternates, localeAlternatesZhEn, siteConfig } from "@/lib/site";
+import { absoluteUrl, localeAlternatesFor, siteConfig } from "@/lib/site";
 
 interface BlogPostPageProps {
   /** Next.js 15 起动态路由参数为 Promise，需 await 后使用。 */
   params: Promise<{ slug: string }>;
 }
 
-/** 只有中英完整正文的文章，在 vi/es/it/ru 下不生成页面（避免英文正文配 lang=vi）。 */
-function blockedForLocale(locale: string, slug: string): boolean {
-  return isZhEnOnlyPost(slug) && locale !== "zh" && locale !== "en";
+/**
+ * 该语种没有正文译文的文章不生成页面（避免「英文正文 + 非英语种」）。
+ * 规则唯一来源：content-i18n 的 getPostAvailableLocales()
+ * （vi/es/it/ru 下只有中英正文的 4 篇、de 下全部文章）。
+ */
+function blockedForLocale(locale: Locale, slug: string): boolean {
+  return !getPostAvailableLocales(slug).includes(locale);
 }
 
 export function generateStaticParams() {
@@ -71,11 +75,11 @@ export async function generateMetadata({
     description,
     alternates: {
       canonical: absoluteUrl(path),
-      // 只有中英正文的文章，hreflang 也只声明这两个语种，
-      // 否则会出现「声明了 /vi/... 但实际 404」的低质信号。
-      languages: (isZhEnOnlyPost(post.slug)
-        ? localeAlternatesZhEn(`/blog/${post.slug}`)
-        : localeAlternates(`/blog/${post.slug}`)
+      // hreflang 只声明这篇文章真实存在的语种，
+      // 否则会出现「声明了 /vi/... 或 /de/... 但实际 404」的低质信号。
+      languages: localeAlternatesFor(
+        `/blog/${post.slug}`,
+        getPostAvailableLocales(post.slug),
       ).languages,
     },
     ...buildPageSocialMeta({

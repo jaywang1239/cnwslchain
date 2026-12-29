@@ -1304,6 +1304,493 @@ const en: AppMessages = {
   },
 };
 
+const de: AppMessages = {
+  brand: "CNWSL",
+  brandFull: "CNWSL",
+  legalName: "Zhejiang Weislong Plastic Co., Ltd.",
+  description:
+    "CNWSL ist eine preisgünstige Alternative zu Igus: Präzisions-Schleppketten aus Kunststoff und Spritzgusskomponenten – 70+ Spritzgießmaschinen von Haitian, 3.000+ Formen, IATF 16949 und ISO 9001. Werk in Yueqing, Büros in Shenzhen und Changzhou.",
+  nav: {
+    products: "Produkte",
+    solutions: "Lösungen",
+    about: "Über uns",
+    downloads: "Downloads",
+    blog: "Blog",
+    news: "News",
+    contact: "Kontakt",
+    openMenu: "Menü öffnen",
+    closeMenu: "Menü schließen",
+  },
+  language: "Sprache",
+  home: "Startseite",
+  learnMore: "Mehr erfahren",
+  viewSeries: "Serie ansehen",
+  viewSpecs: "Technische Daten →",
+  contactCta: "Kontakt aufnehmen →",
+  breadcrumb: "Breadcrumb-Navigation",
+  footer: {
+    blurb:
+      "Entwicklung, Produktion und Vertrieb aus einer Hand – spezialisiert auf kundenspezifische verstärkte Nylon-Schleppketten.",
+    contact: "Kontakt",
+    phone: "Telefon",
+    fax: "Fax",
+    email: "E-Mail",
+    address: "Adresse:",
+    factory: "Werk Yueqing",
+    shenzhen: "Büro Shenzhen",
+    changzhou: "Büro Changzhou",
+    overseas: "Ausland",
+    overseasContact: "Herr Wang",
+    website: "Website",
+    miniprogram: "Modellauswahl-Miniprogramm",
+    scan: "In WeChat scannen",
+    copyright: "Alle Rechte vorbehalten",
+  },
+  addressLines: {
+    factory:
+      "No. 2891 Ningkang East Road, Tiancheng Street, Yueqing, Wenzhou, Zhejiang, China",
+    shenzhen:
+      "No. 128 Shangnan East Road, Shajing Street, Bao'an District, Shenzhen, China",
+    changzhou:
+      "Tingsong-Gebäude 306, Tianning-Bezirk, Changzhou, Jiangsu, China",
+  },
+  homePage: {
+    metaTitle: "Schleppketten-Hersteller: Kunststoff-Schleppketten | CNWSL",
+    metaDescription:
+      "CNWSL fertigt Kunststoff-Schleppketten und Energiekette mit 5–80 mm Innenhöhe, inkl. Reinraum-Schleppketten nach ISO Class 1. Werk in Yueqing (China), 40 Mio.+ Hübe, 36 Monate Garantie.",
+    ogImageAlt: "CNWSL Reinraum-Schleppkette im Hin- und Herbetrieb",
+    heroTitle: "Kunststoff-Schleppketten – die Alternative zu Igus",
+    heroSubtitle: "≥ 40 Mio. Hübe getestet · 36 Monate Garantie",
+    heroCta: "Produkte ansehen",
+    trust: [
+      { value: "40 Mio.+", label: "Hübe Lebensdauer" },
+      { value: "36", label: "Monate Garantie" },
+      { value: "1", label: "Stück Mindestmenge" },
+      { value: "3D", label: "CAD-Modelle" },
+      { value: "Profi", label: "Konstruktionssupport" },
+      { value: "Gratis", label: "Musterprüfung" },
+    ],
+    productsTitle: "Unsere Produktreihen",
+    productsSubtitle:
+      "Schleppketten für CNC, Spritzguss, Reinraum und Automatisierungslinien.",
+    materialsTitle: "Hochleistungswerkstoffe für Schleppketten",
+    materialsBody:
+      "Die von CNWSL speziell für Schleppketten entwickelten Werkstoffe haben sich in der Praxis bewährt. Wir verbessern diese Werkstofffamilie stetig – PA 321X11 NAT, PA6+GF30, TPU und weitere Materialien decken unterschiedliche Einsatzbedingungen ab. Standard-Schleppketten von CNWSL bestehen aus PA 321X11 NAT: hohe Zugfestigkeit, niedriger Reibwert und ein ausgewogenes Verhältnis von Steifigkeit und Zähigkeit über weite Temperaturbereiche. Reinraum-Schleppketten sind aus TPU gefertigt – verschleißarm und partikelarm. Wir bauen unser Werkstoffsortiment weiter aus und beraten Sie gern zu alternativen Materialien für spezielle Anwendungen – sprechen Sie uns an.",
+    materialsCta: "Werkstoffe für Schleppketten anfragen",
+    partnersTitle: "Partner",
+    partnersSubtitle:
+      "Führende Marken aus 3C-Elektronik, Automobil, Werkzeugmaschinen und Automatisierung vertrauen auf unsere zuverlässige Lieferung.",
+  },
+  products: {
+    metaTitle: "Kunststoff-Schleppketten & Energieketten 5–80 mm | CNWSL",
+    metaDescription:
+      "Kunststoff-Schleppketten (Energiekette) mit 5–80 mm Innenhöhe: Miniatur-, mittlere, Schwerlast-, leise, tragbare und Reinraum-Serie für CNC, Spritzguss und Halbleiter.",
+    title: "Kunststoff-Schleppketten",
+    subtitle:
+      "CNWSL fertigt Kunststoff-Schleppketten – viele ordnen sie unter Drag Chain, Kabelkette oder Energiekette ein. Die Serien sind nach Innenhöhe und Einsatz gegliedert: Miniatur, mittel, Schwerlast, leise, tragbar und Reinraum. Zuerst die Serie wählen, dann die passende Innenhöhe für Maße, Biegeradien und Zeichnungen öffnen.",
+    viewCategory: "Serie ansehen",
+    seriesIntro:
+      "Nach Innenhöhe × Innenbreite auswählen und in der Detailseite Maße, Zeichnungen und Anfrage öffnen.",
+    specsTitle: "Maßtabelle",
+    material: "Werkstoff",
+    openType: "Öffnungsart",
+    innerHeight: "Innenhöhe (H)",
+    innerWidth: "Innenbreite (B)",
+    bendRadius: "Biegeradius",
+    downloadPdf: "Katalog herunterladen (PDF)",
+    inquire: "Angebot anfragen",
+    related: "Weitere Größen dieser Serie",
+    noSpecs: "Die Maßseiten dieser Serie werden gerade vorbereitet.",
+    backToCategory: "Zurück zur Serienübersicht",
+    features: "Produktmerkmale",
+    applications: "Typische Anwendung",
+    faq: "Häufige Fragen",
+    seriesHeading: "Serien",
+    tempRange: "Einsatztemperatur",
+    specCode: "Modellcode",
+    actions: "Aktion",
+    contactSales: "Vollständige Modellliste beim Vertrieb anfragen →",
+    paramsTitle: "Technische Daten",
+    connector: "Anschluss",
+    downloadDrawing: "Zeichnung herunterladen (PDF)",
+    bendRadiiTitle: "Verfügbare Biegeradien",
+    bendRadiiHint:
+      "Jede Größe ist mit unterschiedlichen Biegeradien (R) bestellbar; Länge und Hub fertigen wir nach Einsatzbedingung.",
+    codeExample: "Codebeispiel",
+    note: "Hinweis",
+    toolingNotice:
+      "Die genannten Modelle sind in Produktion; weitere Größen aus dem Katalog sind noch in Werkzeugerstellung – fragen Sie uns nach der Lieferzeit für andere Breiten oder Radien.",
+    radiusCompact: "Kompakter Bauraum",
+    radiusCommon: "Standardwahl",
+    radiusLong: "Langer Hub / dicke Kabel",
+    imagePending: "Produktbild folgt in Kürze",
+    inquiryTitle: "Produktanfrage",
+    inquiryHint:
+      "Nennen Sie uns Maschinentyp, Hub und gewünschten Biegeradius – wir melden uns zeitnah mit einem Angebot.",
+    codePrefix: "Code",
+    specsCount: "{count} Größen online →",
+    notFound: "Größe nicht gefunden | CNWSL",
+    categoryNotFound: "Kategorie nicht gefunden | CNWSL",
+    productImage: "Produktbild",
+    productNo: "Artikelnummer",
+    productSeries: "Produktserie",
+    lifespan: "Lebensdauer",
+    downloadCatalog: "Katalog herunterladen (PDF)",
+    downloadWord: "Word-Katalog herunterladen (.docx)",
+  },
+  solutions: {
+    title: "Schleppketten-Lösungen nach Branche",
+    description:
+      "Schleppketten-Auswahl und Sonderlösungen für Halbleiter-Reinräume, Lithiumbatterie- und PV-Linien, Automobilwerke, CNC-Werkzeugmaschinen, Laserschneidanlagen und Robotik-Automatisierung.",
+    seo: "CNWSL Schleppketten-Lösungen für Reinraum, New-Energy-Linien, Automobilfertigung, Werkzeugmaschinen, Laseranlagen und Industrieroboter.",
+    cta: "Lösung für diesen Einsatz anfragen →",
+    detailCta: "Anwendungshinweise und Technische Daten →",
+    items: [
+      {
+        id: "cleanroom",
+        title: "Reinraum / Halbleiter",
+        summary:
+          "Partikelarm und leise für Automatisierung in Halbleiter- und Präzisionselektronik-Reinräumen.",
+        points: [
+          "Geschlossene Abdeckungen verringern das Eindringen von Partikeln",
+          "Leise Gelenke für geräuscharmen Reinraumbetrieb",
+          "Optional antistatische und leicht zu reinigende Oberflächen",
+        ],
+        imageAlt:
+          "CNWSL Reinraum-Schleppketten für die Kabelführung in Halbleiter-Reinraumanlagen",
+      },
+      {
+        id: "new-energy",
+        title: "New-Energy-Linien",
+        summary:
+          "Für hohe Geschwindigkeiten und lange Hübe an Lithiumbatterie- und PV-Fertigungslinien.",
+        points: [
+          "Hohe Hubzahl senkt ungeplante Stillstände",
+          "Beständig gegen Öl und Kühlmittel in rauen Linienumgebungen",
+          "Mehrere Kabelfächer und schnelle Wartung",
+        ],
+        imageAlt:
+          "CNWSL Schleppketten für die Kabelführung bei schnellen Hin- und Herbewegungen an Lithiumbatterie-Linien",
+      },
+      {
+        id: "automotive",
+        title: "Automobilfertigung",
+        summary:
+          "Stabile Schleppketten für Schweißerei, Lackierung und Endmontage im Takt der Linie.",
+        points: [
+          "Schwerlast- und Standardserien für unterschiedliche Lasten",
+          "Schnell öffnende Bauform verkürzt Umrüst- und Wartungszeiten",
+          "Auswahlberatung vor Ort und Unterstützung bei der Lokalisierung",
+        ],
+        imageAlt:
+          "CNWSL Schleppketten für die Kabelführung in der automatisierten Automobil-Schweiß- und Montagefertigung",
+      },
+      {
+        id: "machine-tool",
+        title: "CNC / Werkzeugmaschinen",
+        summary:
+          "Passend für Hub und Kühlmittelbetrieb an CNC-Bearbeitungszentren und Präzisionswerkzeugmaschinen.",
+        points: [
+          "Mehrere Biegeradien für Hub und Bauraum",
+          "Beständig gegen Kühlschmierstoff und Ölnebel – verlängert die Kabellebensdauer",
+          "Offene und geschlossene Bauformen für schnelle Inspektion und Nachrüstung",
+        ],
+        imageAlt:
+          "CNWSL Schleppketten für die Kabel- und Schlauchführung an CNC-Werkzeugmaschinen und Bearbeitungszentren",
+      },
+      {
+        id: "laser",
+        title: "Laserschneidanlagen",
+        summary:
+          "Schnelle Achsbewegungen und lange Verfahrwege für Laser- und Blechbearbeitungsmaschinen.",
+        points: [
+          "Ruhiger Lauf auch bei hoher Beschleunigung",
+          "Trennstege reduzieren Kabelverschleiß und Verdrillung",
+          "Hub und Anbindung nach Kundenwunsch für gängige Lasermaschinen",
+        ],
+        imageAlt:
+          "CNWSL Schleppketten für die Kabelführung an schnell bewegten Achsen von Laserschneidanlagen",
+      },
+      {
+        id: "robotics",
+        title: "Robotik / Automatisierung",
+        summary:
+          "Dynamische Kabelführung für Industrieroboter, Manipulatoren und flexible Automatisierungszellen.",
+        points: [
+          "Leichte Bauweise reduziert die Zusatzträgheit",
+          "Geeignet für Mehrachsbewegungen und komplexe Bahnen",
+          "Für kombinierte Luft-, Fluid- und Stromführung sowie schnellen Wechsel",
+        ],
+        imageAlt:
+          "CNWSL Schleppketten für die Kabelführung an Industrierobotern und Manipulatoren in der Automatisierung",
+      },
+    ],
+  },
+  about: {
+    metaTitle: "Schleppketten-Hersteller in Yueqing, China | CNWSL",
+    metaDescription:
+      "Gegründet 2010: CNWSL entwickelt und formt Präzisions-Schleppketten aus Kunststoff und Spritzgussteile. 70+ Maschinen von Haitian, 3.000+ Formen, IATF 16949 und ISO 9001. Werk in Yueqing, Zhejiang.",
+    title: "Über uns",
+    subtitle:
+      "Präzise Kunststoff-Schleppketten und Spritzgussteile – Qualität nach europäischem Standard als Alternative zu Igus",
+    introTitle: "Unternehmensprofil",
+    introBody: [
+      "CNWSL (Zhejiang Weislong Plastic Co., Ltd., vormals Wenzhou Weislong Plastic Co., Ltd.) wurde 2010 gegründet und konzentriert sich auf die Entwicklung und Fertigung von Präzisions-Schleppkettensystemen aus Kunststoff und hochwertigen Spritzgussteilen. Das Unternehmen vereint Formenbau, Werkstoffmodifikation, Präzisionsspritzguss und intelligente Fertigung. Am Standort Yueqing, Zhejiang, verfügen wir über ein eigenes Werk mit 17.000 m² Fläche (No. 2891 Ningkang East Road, Tiancheng Street, Yueqing, Wenzhou, Zhejiang) sowie über Vertriebsbüros in Shenzhen und Changzhou. Das Sortiment umfasst Schleppketten für Werkzeugmaschinen und Reinraum-Schleppketten; die Lebensdauertests der Schleppketten erreichen mindestens 40 Mio. Hübe.",
+      "Aufbauend auf der Formenbau-Industrie in Yueqing entwickelt CNWSL die Formen für seine Kernprodukte selbst, hält mehr als ein Dutzend nationale Patente und verfügt über einen Formenbestand von über 3.000 Formen. In der Produktion stehen mehr als 70 Spritzgießmaschinen von Haitian sowie automatische Montagelinien bereit – für Sondermaße, antistatische/flammschutzausgerüstete Werkstoffe und Farben nach Kundenwunsch. Standard- und die meisten Sonderanforderungen liefern wir in 1–3 Tagen. Das Unternehmen ist nach IATF 16949:2016 und ISO 9001:2015 zertifiziert, die Produkte werden u. a. von SGS geprüft und erfüllen RoHS-Vorgaben. Zu den Kunden zählen Magna, Inalfa, GAC, Zeekr und AVIC Precision Machinery.",
+    ],
+    factoryPhotoAlt:
+      "Automatisierte Spritzgusslinie im Werk Yueqing",
+    videoCaption:
+      "Einblick ins Werk Yueqing, Zhejiang: 17.000 m² eigene Fläche für Spritzguss, Montage und Prüfung",
+    milestonesTitle: "Meilensteine",
+    milestones: [
+      {
+        year: "2010",
+        title: "Unternehmensgründung",
+        description:
+          "Wenzhou Weislong Plastic Co., Ltd. wird in Yueqing, Zhejiang, gegründet und spezialisiert sich auf Entwicklung und Fertigung von Kunststoff-Schleppketten.",
+      },
+      {
+        year: "2016",
+        title: "Kapazitätserweiterung",
+        description:
+          "Der Formenbestand wächst kontinuierlich, Standardmodelle decken gängige Werkzeugmaschinen und Automatisierungsanlagen ab, die Präzisionsspritzguss-Kapazität steigt.",
+      },
+      {
+        year: "2020",
+        title: "Serienfertigung der staubgeschützten Baureihe",
+        description:
+          "Vollständig geschlossene Schleppketten bestehen zahlreiche Lebensdauer- und Einsatzprüfungen und gehen in die Großserienauslieferung.",
+      },
+      {
+        year: "2023",
+        title: "Erweitertes Zertifizierungssystem",
+        description:
+          "Prüf- und Konformitätsprozesse (SGS, RoHS u. a.) werden ausgebaut – für Export und anspruchsvolle Kunden.",
+      },
+      {
+        year: "2026",
+        title: "Büro Changzhou eröffnet",
+        description:
+          "Büro in Changzhou für die Nähe zu Kunden in Ostchina. Wenzhou Weislong Plastic Co., Ltd. wird in Zhejiang Weislong Plastic Co., Ltd. umbenannt.",
+      },
+    ],
+    patentsTitle: "Patente & Auszeichnungen",
+    patentsBadge: "Gebrauchsmuster",
+    certsTitle: "Zertifizierungen & Prüfberichte",
+    viewOriginal: "Original ansehen",
+    certifications: [
+      {
+        name: "IATF 16949",
+        description:
+          "Qualitätsmanagementsystem der Automobilindustrie, abgedeckt werden Spritzgussteile und Schleppkettenfertigung.",
+        href: "/datasheets/iatf-16949-certificate.pdf",
+      },
+      {
+        name: "Fraunhofer-IPA-Reinraumzertifikat",
+        description:
+          "Ausgestellt vom Fraunhofer IPA (Deutschland): Bewertung nach ISO 14644-14, bei 0,5 / 1,0 / 2,0 m/s jeweils ISO Class 1, gültig bis September 2031.",
+        href: "/datasheets/fraunhofer-ipa-cleanroom-certificate.pdf",
+      },
+      {
+        name: "Prüfbericht antistatische Reinraum-Schleppkette (CTI)",
+        description:
+          "Drittbericht von CTI Guangzhou: Prüfung nach ANSI/ESD S20.20:2021, Volumenwiderstand 1,19×10⁶ Ω, Oberflächenwiderstand 2,42×10⁶ Ω.",
+        href: "/datasheets/anti-static-cleanroom-chain-test-report.pdf",
+      },
+      {
+        name: "SGS RoHS",
+        description:
+          "Reinraum-Schleppketten haben die SGS-Prüfung auf Schadstoffe bestanden – Ergebnis: konform.",
+      },
+      {
+        name: "Pulilong PA6 FR-Werkstoffbericht",
+        description:
+          "Vom Rohstofflieferanten Ningbo Pulilong: Messdaten zur flammgeschützten verstärkten PA6-Type FB1106-2BK, u. a. Feuchtegehalt, Dichte, Zug- und Biegefestigkeit, Aschegehalt und UL 94 V-0.",
+        href: "/datasheets/pulilong-pa6-fr-material-report.pdf",
+      },
+      {
+        name: "Reinraum-Schleppkette Hoch-/Tieftemperaturtest",
+        description:
+          "Umweltprüfbericht zur Eignung der Reinraum-Schleppkette unter verschiedenen Temperaturen.",
+      },
+      {
+        name: "Reinraum-Schleppkette Dauerversuch",
+        description:
+          "Prüfbericht zur Ermüdungslebensdauer und Zuverlässigkeit im Hin- und Herbetrieb.",
+      },
+      {
+        name: "LVD-Konformitätsbestätigung (GTS)",
+        description:
+          "Ausgestellt von Global Testing Services (GTS): Prüfung nach EN 50085-1:2005+A1:2013 und Konformitätsbestätigung zur Niederspannungsrichtlinie 2014/35/EU, für die Serien WSL / WSLJ / WWC / WSLE, gültig bis Dezember 2031.",
+        href: "/datasheets/lvd-compliance-verification.pdf",
+      },
+    ],
+  },
+  contact: {
+    metaTitle: "Kontakt | Schleppketten-Anfrage | CNWSL",
+    metaDescription:
+      "Kontakt zu Zhejiang Weislong Plastic Co., Ltd.: Auswahlberatung für Schleppketten, Kataloge, Sonderanfertigungen und Angebote. Antwort innerhalb eines Arbeitstags.",
+    title: "Kontakt",
+    subtitle: "Schildern Sie Ihre Anforderung – unsere Technik meldet sich zeitnah.",
+    formTitle: "Online-Anfrage",
+    formHint: "Bitte füllen Sie das Formular aus. Wir antworten innerhalb eines Arbeitstags.",
+    infoTitle: "Kontaktdaten",
+    factoryPhotoAlt: "Tragbare Schleppketten von CNWSL und Produkte aus dem Werk",
+    location: {
+      title: "Werkstandort",
+      openWith: "Navigation in Ihrer Karten-App öffnen:",
+      hint:
+        "Unser Werk liegt in Yueqing, Zhejiang. Werkbesichtigungen nur nach Terminvereinbarung; Shenzhen und Changzhou sind Vertriebsbüros, dort finden keine Werksbesichtigungen statt.",
+    },
+    labels: {
+      company: "Unternehmen",
+      phone: "Telefon",
+      fax: "Fax",
+      email: "E-Mail",
+      factory: "Werk",
+      shenzhen: "Büro Shenzhen",
+      changzhou: "Büro Changzhou",
+    },
+  },
+  form: {
+    name: "Name",
+    email: "E-Mail",
+    phone: "Telefon",
+    company: "Unternehmen",
+    message: "Nachricht",
+    productModel: "Produktmodell",
+    quantity: "Menge",
+    subject: "Betreff",
+    submit: "Absenden",
+    submitting: "Wird gesendet…",
+    success: "Ihre Nachricht wurde übermittelt. Wir melden uns innerhalb eines Arbeitstags.",
+    error: "Übermittlung fehlgeschlagen. Bitte später erneut versuchen oder direkt anrufen.",
+    inquirySubmit: "Anfrage senden",
+    inquirySuccess: "Anfrage übermittelt. Unser Vertrieb meldet sich innerhalb eines Arbeitstags.",
+    inquiryMessage: "Anfrageinhalt",
+    placeholders: {
+      name: "Ihr Name",
+      email: "name@firma.de",
+      phone: "Ihre Telefonnummer",
+      company: "Firmenname",
+      message: "Beschreiben Sie Ihre Anforderung oder Frage",
+      productModel: "z. B. WWC18 / Leise 25 Serie",
+      quantity: "z. B. 10 m / 50 Glieder",
+      subject: "z. B. Produktauswahl / Sonderlösung / Service",
+      inquiryMessage:
+        "Beschreiben Sie Ihren Bedarf für „{product}“ – z. B. Menge, Größe, Einsatzumgebung",
+    },
+  },
+  downloads: {
+    metaTitle: "Schleppketten-Katalog & CAD-Downloads | CNWSL",
+    metaDescription:
+      "Kataloge und Reinraum-Datenblätter von CNWSL als PDF: Innenhöhen, Biegeradien, Werkstoffe und Montagehinweise für Auswahl und Angebot.",
+    title: "Downloads",
+    subtitle: "Schleppketten-Katalog und Reinraum-Katalog von CNWSL",
+    download: "Katalog herunterladen",
+    catalogSection: "Produktkataloge",
+    cleanroomSection: "Reinraum-Kataloge",
+  },
+  blog: {
+    metaTitle: "Technischer Blog: Schleppketten-Auswahl & Montage | CNWSL",
+    metaDescription:
+      "Auswahl, TPU-Werkstoffe und Lebensdauertests für Schleppketten – Praxiswissen von CNWSL.",
+    title: "Technischer Blog",
+    subtitle: "Auswahlhilfen, Werkstofftechnik und Praxis aus dem Maschinenbau",
+    empty: "Noch keine Beiträge. Bitte später wieder vorbeischauen.",
+    readMore: "Weiterlesen",
+    back: "← Zurück zur Blog-Übersicht",
+    publishedAt: "Veröffentlicht",
+    author: "Autor",
+    category: "Kategorie",
+    articleCount: "({total} Beiträge)",
+    prevPage: "Zurück",
+    nextPage: "Weiter",
+    pageStatus: "Seite {current} / {total}",
+    draft: "Entwurf",
+    scheduled: "Geplant",
+    paginationLabel: "Blog-Seitennavigation",
+    notFound: "Beitrag nicht gefunden | CNWSL",
+  },
+  news: {
+    metaTitle: "Schleppketten-News: Branche & Unternehmen | CNWSL",
+    metaDescription:
+      "CNWSL-News: Branchenmeldungen zu Normen, Werkstoffen und Abnahmekriterien sowie Unternehmensnews zu Produkten, Kapazität, Zertifizierung und Messen.",
+    title: "News",
+    subtitle: "Branchen- und Unternehmensnews – neueste zuerst",
+    empty: "Noch keine Meldungen. Bitte später wieder vorbeischauen.",
+    readMore: "Mehr erfahren",
+    back: "← Zurück zur News-Übersicht",
+    companyNews: "Unternehmensnews",
+    industryNews: "Branchennews",
+    companySubtitle:
+      "Neue Produkte, Kapazitätsausbau, IATF-16949-Zertifizierung und Lieferungen sowie unsere Messestände – neueste zuerst, ältere Meldungen bleiben erhalten.",
+    industrySubtitle:
+      "Was sich bei Schleppketten und Kabelführung ändert: Normen, Werkstoffe und strengere Abnahmekriterien der Kunden. Fremdbeiträge sind mit Quelle und Original-Link gekennzeichnet.",
+    tabAll: "Alle",
+    paginationLabel: "News-Seitennavigation",
+    prevPage: "Zurück",
+    nextPage: "Weiter",
+    pageStatus: "Seite {current} von {total}",
+    articleCount: "{total} Meldungen",
+    viewAll: "Alle anzeigen",
+    sourceLabel: "Quelle",
+    originalLink: "Original lesen",
+    notFound: "Meldung nicht gefunden | CNWSL",
+    videoLabel: "Standvideo",
+  },
+  categories: {
+    micro: {
+      name: "Miniatur-Schleppketten",
+      description:
+        "Innenhöhe 5 / 6 / 7 / 10 / 15 mm, für kompakte Maschinen und enge Kabelführung.",
+      intro:
+        "Miniatur-Schleppketten sind nach Innenhöhe in die Größen 5, 6, 7, 10 und 15 mm gegliedert. Sie sind klein und leicht und eignen sich für kleine CNC-Maschinen, Roboter, Prüfanlagen und Elektronikmontage.",
+      applications: ["Kleine CNC", "Roboter", "Prüfanlagen", "Elektronikmontage"],
+    },
+    medium: {
+      name: "Mittlere Schleppketten",
+      description:
+        "Innenhöhe über 15 mm und unter 45 mm, in den Serien 18 / 20 / 25 / 30.",
+      intro:
+        "Mittlere Schleppketten decken die Hauptgrößen mit 15 bis 45 mm Innenhöhe ab – in Brücken- und vollständig geschlossener Bauform. Sie eignen sich für CNC-Bearbeitungszentren, Spritzgießmaschinen, Werkzeugmaschinen und Laseranlagen.",
+      applications: ["CNC-Bearbeitungszentren", "Spritzgießmaschinen", "Laseranlagen", "Automatisierungslinien"],
+    },
+    heavy: {
+      name: "Schwerlast-Schleppketten",
+      description: "Innenhöhe 45 mm und mehr, in den Serien 45 / 65 / 80.",
+      intro:
+        "Schwerlast-Schleppketten sind für Innenhöhen ab 45 mm und hohe Lasten ausgelegt. Verstärkte Seitenplatten und Gelenke eignen sich für Portal-Bearbeitungszentren, große Spritzgießmaschinen und Anlagen mit langen Hüben.",
+      applications: ["Portal-Bearbeitungszentren", "Große Spritzgießmaschinen", "Schwerlastlinien", "Lange Hübe"],
+    },
+    silent: {
+      name: "Leise Schleppketten",
+      description:
+        "Geräuscharme Schleppketten von 18–45 mm Innenhöhe für Reinräume und schnelle Hin- und Herbewegungen.",
+      intro:
+        "Leise Schleppketten arbeiten mit reibungsarmen Gelenken und optimierten Kettengliedern und reduzieren so Geräusche und Schwingungen bei schnellen Hin- und Herbewegungen.",
+      applications: ["Reinraum", "Präzisionsbearbeitung", "Medizinische Automatisierung", "Elektronikmontage"],
+    },
+    portable: {
+      name: "Tragbare Schleppketten",
+      description:
+        "Leichte, schnell öffnende Bauform für mobile Geräte und temporäre Kabelführung.",
+      intro:
+        "Tragbare Schleppketten kombinieren leichte Glieder mit einer schnell öffnenden Bauform und eignen sich für Roboter, mobile Arbeitsplätze, 3D-Drucker und temporäre Verkabelung auf Messen.",
+      applications: ["Roboter", "Mobile Arbeitsplätze", "3D-Drucker", "Messetechnik"],
+    },
+    cleanroom: {
+      name: "Reinraum-Schleppketten",
+      description:
+        "WWC-Reinraum-Schleppketten – partikelarm und leise, für Halbleiter-, LCD- und Pharmareinräume.",
+      intro:
+        "Die WWC-Reinraum-Schleppketten sind für Halbleiter-, LCD-Panel- und Pharmareinräume konzipiert. Sie sind partikelarm und leise und erfüllen Anforderungen ab Class 100.",
+      applications: ["Halbleiteranlagen", "LCD-Panels", "Pharmareinräume", "Präzisionsoptik"],
+    },
+  },
+};
+
 const vi: AppMessages = {
   brand: "CNWSL",
   brandFull: "CNWSL",
@@ -3293,6 +3780,7 @@ export const messages: Record<Locale, AppMessages> = {
   es,
   it,
   ru,
+  de,
 };
 
 export function getMessages(locale: Locale): AppMessages {
@@ -3308,6 +3796,7 @@ const seriesNameRules: Record<
   es: { silent: "Silencioso ", portableSeries: "Serie portátil", series: " Serie" },
   it: { silent: "Silenzioso ", portableSeries: "Serie portatile", series: " Serie" },
   ru: { silent: "Бесшумная ", portableSeries: "Портативная серия", series: " серия" },
+  de: { silent: "Leise ", portableSeries: "Tragbare Serie", series: " Serie" },
 };
 
 export function localizeSeriesName(name: string, locale: Locale): string {

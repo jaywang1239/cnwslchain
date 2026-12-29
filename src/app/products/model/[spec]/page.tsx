@@ -116,6 +116,7 @@ export async function generateMetadata({
     es: `${spec.code}, alto ${spec.innerHeight} mm / ancho ${spec.innerWidth} mm, ${material}. ${appPhrase} Planos 3D disponibles.`,
     it: `${spec.code}, altezza ${spec.innerHeight} mm / larghezza ${spec.innerWidth} mm, ${material}. ${appPhrase} Disegni 3D disponibili.`,
     ru: `${spec.code}, ${spec.innerHeight}×${spec.innerWidth} мм, ${material}. ${appPhrase} 3D-чертежи по запросу.`,
+    de: `${spec.code}, H ${spec.innerHeight} mm / B ${spec.innerWidth} mm, ${material}. ${appPhrase} 3D-Zeichnungen verfügbar.`,
   } as const;
   const description = descriptionByLocale[locale];
   const primaryImage = spec.images?.[0]?.src;

@@ -5,10 +5,11 @@ import { notFound } from "next/navigation";
 import {
   POSTS_PER_PAGE,
   formatPublishedAt,
+  getAllPostSlugs,
   getPaginatedPosts,
   hasFeaturedImage,
 } from "@/lib/posts";
-import { localizePostContent, getZhEnOnlyPostSlugs } from "@/lib/content-i18n";
+import { localizePostContent, getPostAvailableLocales } from "@/lib/content-i18n";
 import { localizeHref } from "@/lib/i18n";
 import { getMessages } from "@/lib/i18n/messages";
 import { getRequestLocale } from "@/lib/request-locale";
@@ -52,12 +53,19 @@ export async function generateMetadata({
   const path = `${basePath}${query}`;
   const description = seoDescription(copy.metaDescription);
 
+  // 本语种没有任何可见文章时（如 de 暂无博客正文译文）：列表页只是空占位 →
+  // 标 noindex、不声明 hreflang。等该语种有译文后自动恢复可索引。
+  const hasPosts = getAllPostSlugs().some((slug) =>
+    getPostAvailableLocales(slug).includes(locale),
+  );
+
   return {
     title: copy.metaTitle,
     ...(copy.keywords
       ? { keywords: copy.keywords.split(",").map((k) => k.trim()).filter(Boolean) }
       : {}),
     description,
+    ...(hasPosts ? {} : { robots: { index: false, follow: true } }),
     alternates: {
       canonical: absoluteUrl(path),
       /*
@@ -67,7 +75,7 @@ export async function generateMetadata({
        * 等于对外声明了 4 个打不开的地址，比不声明更糟。
        * 分页页 self-canonical 即可，Google 接受这种做法。
        */
-      ...(query ? {} : { languages: localeAlternates("/blog").languages }),
+      ...(query || !hasPosts ? {} : { languages: localeAlternates("/blog").languages }),
     },
     ...buildPageSocialMeta({
       title: copy.metaTitle,
@@ -90,11 +98,13 @@ export default async function BlogPage({
   if (requested === null) notFound();
   const page = requested;
 
-  // 只有中英正文的文章在其余语种下不出现（详情页同规则 404）。
-  const hiddenSlugs =
-    locale === "zh" || locale === "en"
-      ? undefined
-      : new Set(getZhEnOnlyPostSlugs());
+  // 本语种没有正文译文的文章不出现在列表（详情页同规则 404）：
+  // vi/es/it/ru 下只有中英正文的 4 篇、de 下全部文章（德语正文译文待补）都在此列。
+  const hiddenSlugs = new Set(
+    getAllPostSlugs().filter(
+      (slug) => !getPostAvailableLocales(slug).includes(locale),
+    ),
+  );
   const { posts, total, totalPages, currentPage } = getPaginatedPosts(
     page,
     POSTS_PER_PAGE,

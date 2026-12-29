@@ -1,4 +1,4 @@
-export const locales = ["zh", "en", "vi", "es", "it", "ru"] as const;
+export const locales = ["zh", "en", "vi", "es", "it", "ru", "de"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "zh";
 export const LOCALE_COOKIE = "cnwsl_locale";
@@ -9,6 +9,7 @@ export const localePrefixes: Record<Exclude<Locale, "zh">, string> = {
   es: "es",
   it: "it",
   ru: "ru",
+  de: "de",
 };
 
 export const localeHtmlLang: Record<Locale, string> = {
@@ -18,6 +19,7 @@ export const localeHtmlLang: Record<Locale, string> = {
   es: "es",
   it: "it",
   ru: "ru",
+  de: "de",
 };
 
 export const localeOg: Record<Locale, string> = {
@@ -27,6 +29,7 @@ export const localeOg: Record<Locale, string> = {
   es: "es_ES",
   it: "it_IT",
   ru: "ru_RU",
+  de: "de_DE",
 };
 
 export const localeLabels: Record<Locale, { native: string; short: string }> = {
@@ -36,6 +39,7 @@ export const localeLabels: Record<Locale, { native: string; short: string }> = {
   es: { native: "Español", short: "ES" },
   it: { native: "Italiano", short: "IT" },
   ru: { native: "Русский", short: "RU" },
+  de: { native: "Deutsch", short: "DE" },
 };
 
 /** Greater China → Chinese; all other countries → English (default landing). */

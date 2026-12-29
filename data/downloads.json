@@ -9,7 +9,8 @@
       "vi": "Danh mục xích dẫn cáp CNWSL",
       "es": "Catálogo de portacables CNWSL",
       "it": "Catalogo catene portacavi CNWSL",
-      "ru": "Каталог кабельных цепей CNWSL"
+      "ru": "Каталог кабельных цепей CNWSL",
+      "de": "CNWSL-Schleppketten-Katalog"
     },
     "description": "标准拖链全系列选型资料，涵盖微型、中型、承重、静音等型号。",
     "descriptionEn": "Full-range selection guide covering micro, medium, heavy-duty and silent carriers.",
@@ -18,7 +19,8 @@
       "vi": "Tài liệu chọn mẫu toàn dải xích tiêu chuẩn, gồm dòng nhỏ, trung, chịu tải và êm.",
       "es": "Guía de selección completa: portacables micro, medianos, de carga y silenciosos.",
       "it": "Guida di selezione completa: catene micro, medie, portanti e silenziose.",
-      "ru": "Полное руководство по выбору: микро, средние, усиленные и бесшумные цепи."
+      "ru": "Полное руководство по выбору: микро, средние, усиленные и бесшумные цепи.",
+      "de": "Auswahlunterlage für das gesamte Standardsortiment: Miniatur-, mittlere, Schwerlast- und Leise-Schleppketten."
     },
     "format": "PDF",
     "fileUrl": "/datasheets/cnwsl-chain-catalog.pdf",
@@ -30,7 +32,8 @@
       "vi": "Bìa danh mục xích dẫn cáp CNWSL",
       "es": "Portada del catálogo de portacables CNWSL",
       "it": "Copertina del catalogo catene portacavi CNWSL",
-      "ru": "Обложка каталога кабельных цепей CNWSL"
+      "ru": "Обложка каталога кабельных цепей CNWSL",
+      "de": "Titelbild des CNWSL-Schleppketten-Katalogs"
     }
   },
   {
@@ -43,7 +46,8 @@
       "vi": "Danh mục xích phòng sạch CNWSL",
       "es": "Catálogo de portacables de sala limpia CNWSL",
       "it": "Catalogo catene cleanroom CNWSL",
-      "ru": "Каталог кабельных цепей для чистых помещений CNWSL"
+      "ru": "Каталог кабельных цепей для чистых помещений CNWSL",
+      "de": "CNWSL-Katalog für Reinraum-Schleppketten"
     },
     "description": "无尘拖链 WWC 系列选型资料，适用于半导体、液晶面板等洁净室环境。",
     "descriptionEn": "WWC cleanroom carrier selection guide for semiconductor and LCD environments.",
@@ -52,7 +56,8 @@
       "vi": "Tài liệu chọn mẫu xích phòng sạch WWC cho môi trường bán dẫn và LCD.",
       "es": "Guía de selección WWC para salas limpias de semiconductores y LCD.",
       "it": "Guida di selezione WWC per cleanroom di semiconduttori e LCD.",
-      "ru": "Руководство по выбору серии WWC для полупроводников и LCD."
+      "ru": "Руководство по выбору серии WWC для полупроводников и LCD.",
+      "de": "Auswahlunterlage zur WWC-Serie für Reinraumumgebungen wie Halbleiterfertigung und LCD-Panels."
     },
     "format": "PDF",
     "fileUrl": "/datasheets/cnwsl-cleanroom-catalog.pdf",
@@ -64,7 +69,8 @@
       "vi": "Bìa danh mục xích phòng sạch CNWSL",
       "es": "Portada del catálogo de portacables de sala limpia CNWSL",
       "it": "Copertina del catalogo catene cleanroom CNWSL",
-      "ru": "Обложка каталога цепей для чистых помещений CNWSL"
+      "ru": "Обложка каталога цепей для чистых помещений CNWSL",
+      "de": "Titelbild des CNWSL-Katalogs für Reinraum-Schleppketten"
     }
   }
 ]

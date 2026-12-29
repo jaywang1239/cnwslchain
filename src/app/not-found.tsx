@@ -104,6 +104,19 @@ const COPY: Record<Locale, Copy> = {
     hint: "Ищете конкретную модель? Смотрите продукцию по внутренней высоте / ширине или позвоните нам.",
     cta: "На главную",
   },
+  de: {
+    eyebrow: "Fehler 404",
+    title: "Diese Seite gibt es nicht",
+    desc: "Der Link führt zu keiner Seite auf dieser Website – vielleicht ist er abgelaufen oder die Adresse enthält einen Tippfehler.",
+    links: [
+      { label: "Produkte", path: "/products" },
+      { label: "Downloads", path: "/downloads" },
+      { label: "Blog", path: "/blog" },
+      { label: "Kontakt", path: "/contact" },
+    ],
+    hint: "Sie suchen ein bestimmtes Modell? Stöbern Sie nach Innenhöhe / Innenbreite oder rufen Sie uns einfach an.",
+    cta: "Zur Startseite",
+  },
 };
 
 function resolveLocale(): Locale {
