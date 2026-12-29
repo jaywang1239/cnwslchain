@@ -47,6 +47,7 @@ export default function Navbar({ locale: localeProp }: { locale?: Locale }) {
     es: "Selector",
     it: "Selettore",
     ru: "Подбор",
+    de: "Auswahl",
   };
 
   const navItems: { label: string; href: string; raw?: boolean }[] = [
