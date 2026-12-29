@@ -108,6 +108,7 @@ export default async function BlogPostPage({
   }
 
   const post = localizePostContent(raw, locale);
+  const availableLocales = getPostAvailableLocales(post.slug);
 
   const isScheduled =
     post.isPublished && new Date(post.publishedAt).getTime() > Date.now();
@@ -154,7 +155,11 @@ export default async function BlogPostPage({
   ]);
 
   return (
-    <article className="bg-gray-50 px-4 py-12 sm:px-6 lg:px-8">
+    <article
+      className="bg-gray-50 px-4 py-12 sm:px-6 lg:px-8"
+      /* 逐篇可用语种不同（de 全部无正文、仅中英 4 篇无小语种），语言切换器据此只列真实存在的语种，避免点出 404。 */
+      data-available-locales={availableLocales.join(",")}
+    >
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
